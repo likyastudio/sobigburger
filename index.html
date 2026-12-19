@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SO BIG BURGER — Adana Ceyhan Şubesi | Web Sitesi, QR Menü & Yönetim Paneli</title>
+  <meta name="description" content="SO BIG BURGER Adana Ceyhan Şubesi — %100 Dana Eti, El Yapımı Özel Soslar. Resmi Web Sitesi, Dijital QR Menü ve Canlı Yönetim Paneli." />
+
+  <!-- Google Fonts: Oswald (Display) & Plus Jakarta Sans (UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warmCream: '#FAF7F2',
+            deepNavy: '#122347',
+            fieryOrange: '#E04318',
+            fieryHover: '#C2350E',
+            cheddarGold: '#F59E0B',
+            charcoal: '#1E293B',
+            softBorder: '#E7E0D4'
+          },
+          fontFamily: {
+            display: ['"Oswald"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            diner: '0 4px 0 0 #122347',
+            'diner-sm': '0 2px 0 0 #122347',
+            'diner-orange': '0 4px 0 0 #E04318',
+            'glow-orange': '0 10px 30px -5px rgba(224, 67, 24, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons & QRCode.js -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    /* Classic Navy & Cream Checkered Diner Ribbon */
+    .diner-checker {
+      height: 14px;
+      background-color: #FAF7F2;
+      background-image:
+        linear-gradient(45deg, #122347 25%, transparent 25%),
+        linear-gradient(-45deg, #122347 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #122347 75%),
+        linear-gradient(-45deg, transparent 75%, #122347 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+    }
+
+    /* Hide scrollbars cleanly for horizontal pill strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle pulse for active branch dot */
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      70% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #E04318;
+      animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Simulated Promo Reel Gradient Animation */
+    @keyframes emberFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .ember-bg {
+      background: linear-gradient(135deg, #122347, #2b1414, #E04318, #122347);
+      background-size: 300% 300%;
+      animation: emberFlow 8s ease infinite;
+    }
+
+    /* Print Styles: Only print the QR Table Tent Card cleanly on 1 page */
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-tent-card, #print-tent-card * { visibility: visible !important; }
+      #print-tent-card {
+        position: fixed !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 380px !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: 3px solid #122347 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-warmCream text-charcoal font-sans antialiased selection:bg-fieryOrange selection:text-white">
+
+  <!-- =========================================================================
+       MODE 1: WEB SİTESİ (SITE MODU)
+       ========================================================================= -->
+  <div id="view-site" class="min-h-screen flex flex-col">
+    <!-- Top Checkered Strip -->
+    <div class="diner-checker w-full"></div>
+
+    <!-- Top Ceyhan Info Bar -->
+    <div class="bg-deepNavy text-white text-xs font-semibold py-2 px-4">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class="inline-flex items-center gap-1.5 text-cheddarGold font-extrabold">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span id="topbar-branch-name">Adana Ceyhan Şubesi</span>
+          </span>
+          <span class="hidden md:inline text-white/40">•</span>
+          <span id="topbar-address" class="hidden md:inline text-slate-200">Murat Göğebakan Kültür Merkezi Karşısı</span>
+          <span class="hidden sm:inline text-white/40">•</span>
+          <span id="topbar-hours" class="inline-flex items-center gap-1 text-slate-200">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-fieryOrange"></i>
+            10:00 – 23:00
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <a id="topbar-phone-link" href="tel:08507500999" class="inline-flex items-center gap-1 hover:text-cheddarGold transition-colors">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-fieryOrange"></i>
+            <span id="topbar-phone">0850 750 09 99</span>
+          </a>
+          <a id="topbar-ig-link" href="https://www.instagram.com/sobigburgerceyhan/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-cheddarGold transition-colors">
+            <i data-lucide="instagram" class="w-3.5 h-3.5 text-fieryOrange"></i>
+            <span id="topbar-ig">@sobigburgerceyhan</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Site Navigation Header -->
+    <header class="sticky top-0 z-40 bg-warmCream/95 backdrop-blur-md border-b border-softBorder shadow-sm">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+        <!-- Brand Logo + CEYHAN Badge -->
+        <a href="#site-hero" class="flex items-center gap-2 shrink-0 group">
+          <svg class="h-9 sm:h-10 w-auto transition-transform group-hover:scale-105" viewBox="0 0 264 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SO BIG BURGER Logo">
+            <rect x="2" y="2" width="260" height="52" rx="26" fill="#122347" stroke="#E04318" stroke-width="2.5"/>
+            <text x="20" y="39" fill="#FFFFFF" font-family="'Oswald', sans-serif" font-weight="700" font-size="31" letter-spacing="1">S</text>
+            <g transform="translate(40, 11)">
+              <path d="M2 13 C2 5, 24 5, 24 13 Z" fill="#FFFFFF"/>
+              <rect x="0" y="15.5" width="26" height="5.5" rx="2.75" fill="#E04318"/>
+              <path d="M2 23.5 L24 23.5 C24 30, 2 30, 2 23.5 Z" fill="#FFFFFF"/>
+            </g>
+            <text x="71" y="39" fill="#FFFFFF" font-family="'Oswald', sans-serif" font-weight="700" font-size="31" letter-spacing="0.5">BIG</text>
+            <text x="122" y="39" fill="#E04318" font-family="'Oswald', sans-serif" font-weight="700" font-size="31" letter-spacing="1">BURGER</text>
+          </svg>
+          <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-fieryOrange/15 text-fieryOrange border border-fieryOrange/30 text-[11px] font-extrabold tracking-widest uppercase">
+            CEYHAN
+          </span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-bold text-deepNavy">
+          <a href="#site-hero" class="hover:text-fieryOrange transition-colors">Ana Sayfa</a>
+          <a href="#site-menu" class="hover:text-fieryOrange transition-colors">Menü</a>
+          <a href="#site-story" class="hover:text-fieryOrange transition-colors">Hikayemiz</a>
+          <a href="#site-branches" class="hover:text-fieryOrange transition-colors">Şubelerimiz</a>
+          <a href="#site-contact" class="hover:text-fieryOrange transition-colors">İletişim</a>
+        </nav>
+
+        <!-- 3-Way Segmented Mode Switcher Pill -->
+        <div class="flex items-center bg-white border border-softBorder p-1 rounded-xl shadow-sm shrink-0">
+          <button onclick="switchMode('site')" class="mode-pill-site px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all flex items-center gap-1.5 bg-deepNavy text-white">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Web Sitesi</span>
+          </button>
+          <button onclick="switchMode('qr')" class="mode-pill-qr px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all flex items-center gap-1.5 text-deepNavy hover:bg-warmCream">
+            <i data-lucide="qr-code" class="w-3.5 h-3.5 text-fieryOrange"></i>
+            <span>QR Menü</span>
+          </button>
+          <button onclick="requestAdminMode()" class="mode-pill-admin px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all flex items-center gap-1.5 text-deepNavy hover:bg-warmCream">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-cheddarGold"></i>
+            <span class="hidden md:inline">Yönetim Paneli</span>
+            <span class="md:hidden">Panel</span>
+          </button>
+        </div>
+
+        <!-- Right CTA Buttons -->
+        <div class="hidden sm:flex items-center gap-2 shrink-0">
+          <button onclick="openReservationModal()" class="px-3.5 py-2 rounded-xl bg-white border-2 border-deepNavy text-deepNavy hover:bg-deepNavy hover:text-white text-xs font-extrabold uppercase tracking-wide transition-all">
+            Rezervasyon
+          </button>
+          <button onclick="openTray()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-fieryOrange hover:bg-fieryHover text-white text-xs font-extrabold uppercase tracking-wide shadow-diner-sm transition-all active:translate-y-0.5">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>Tepsim</span>
+            <span class="site-tray-count px-1.5 py-0.5 rounded-md bg-deepNavy text-white text-[11px] font-black">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Announcement Banner (Editable from Admin Panel) -->
+    <div id="site-announcement-bar" class="bg-fieryOrange text-white py-2.5 px-4 text-center text-xs sm:text-sm font-bold tracking-wide">
+      <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
+        <i data-lucide="megaphone" class="w-4 h-4 shrink-0 text-cheddarGold"></i>
+        <span id="site-announcement-text">Ceyhan Şubemize Özel: 2'li Öğrenci Menü ve Taze El Yapımı Soslar!</span>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="site-hero" class="relative overflow-hidden py-10 sm:py-16">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-fieryOrange/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-cheddarGold/15 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-deepNavy text-white text-xs font-extrabold uppercase tracking-wider mb-5 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-fieryOrange"></span>
+              <span>ADANA CEYHAN ŞUBESİ • AÇIK</span>
+            </div>
+
+            <h1 id="hero-headline" class="font-display font-bold uppercase text-5xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-deepNavy mb-5">
+              BÜYÜK DÜŞÜN.<br />
+              <span class="text-fieryOrange">BÜYÜK YE.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-charcoal/80 max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed mb-6">
+              <span class="font-extrabold text-deepNavy">SO BIG BURGER Adana Ceyhan</span> — Murat Göğebakan Kültür Merkezi karşısında; günlük taze çekim %100 dana eti, 8 saat fırınlanmış tiftik ve el yapımı imza soslarımızla gerçek burger deneyimi!
+            </p>
+
+            <!-- 3 Key Highlights -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-8">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-softBorder text-xs font-bold text-deepNavy shadow-sm">
+                <i data-lucide="flame" class="w-4 h-4 text-fieryOrange"></i> %100 Dana Eti
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-softBorder text-xs font-bold text-deepNavy shadow-sm">
+                <i data-lucide="sparkles" class="w-4 h-4 text-cheddarGold"></i> El Yapımı Özel Soslar
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-softBorder text-xs font-bold text-deepNavy shadow-sm">
+                <i data-lucide="zap" class="w-4 h-4 text-fieryOrange"></i> Hızlı & Sıcak Servis
+              </span>
+            </div>
+
+            <!-- CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <a href="#site-menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-fieryOrange hover:bg-fieryHover text-white font-display font-bold text-xl uppercase tracking-wider shadow-diner transition-all active:translate-y-0.5">
+                <i data-lucide="utensils" class="w-5 h-5"></i>
+                <span>Menüyü İncele</span>
+              </a>
+              <button onclick="switchMode('qr')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-deepNavy hover:bg-deepNavy/90 text-white font-bold text-sm uppercase tracking-wide shadow-sm transition-all">
+                <i data-lucide="qr-code" class="w-4 h-4 text-cheddarGold"></i>
+                <span>QR Menüye Geç</span>
+              </button>
+              <button onclick="openReservationModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white border-2 border-deepNavy hover:border-fieryOrange text-deepNavy font-bold text-sm uppercase tracking-wide transition-all">
+                <i data-lucide="calendar-check" class="w-4 h-4 text-fieryOrange"></i>
+                <span>Masa Rezervasyonu</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Right: 9:16 Vertical Promo Video Showcase (Phone Frame) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative">
+              <!-- Fiery Glow Behind Phone -->
+              <div class="absolute -inset-3 rounded-[2.6rem] bg-gradient-to-tr from-fieryOrange/40 via-cheddarGold/25 to-deepNavy/40 blur-xl"></div>
+
+              <!-- Phone Frame -->
+              <div class="relative w-[275px] sm:w-[300px] h-[490px] sm:h-[530px] rounded-[2.4rem] bg-deepNavy p-2.5 border-4 border-deepNavy shadow-2xl">
+                <!-- Phone Notch -->
+                <div class="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-5 bg-deepNavy rounded-full z-20 flex items-center justify-center">
+                  <div class="w-10 h-1.5 rounded-full bg-white/20"></div>
+                </div>
+
+                <!-- Screen Container -->
+                <div class="relative w-full h-full rounded-[1.85rem] overflow-hidden ember-bg flex flex-col justify-between">
+                  <!-- Custom Local Video Element (Hidden until user loads an MP4) -->
+                  <video id="promo-video-player" class="hidden absolute inset-0 w-full h-full object-cover z-10" playsinline loop controls></video>
+
+                  <!-- Top Reel Overlay -->
+                  <div class="relative z-20 pt-9 px-4 flex items-center justify-between text-white">
+                    <span class="px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-fieryOrange animate-pulse"></span>
+                      REELS • 9:16
+                    </span>
+                    <button onclick="document.getElementById('local-video-input').click()" class="px-2.5 py-1 rounded-full bg-white/20 hover:bg-fieryOrange backdrop-blur-sm text-[10px] font-extrabold uppercase tracking-wider transition-colors flex items-center gap-1" title="Bilgisayardan MP4 Yükle">
+                      <i data-lucide="upload" class="w-3 h-3"></i>
+                      <span>MP4 Yükle</span>
+                    </button>
+                    <input id="local-video-input" type="file" accept="video/mp4,video/quicktime,video/*" class="hidden" onchange="handleLocalVideoUpload(event)" />
+                  </div>
+
+                  <!-- Center Simulated Reel Play Area -->
+                  <div id="reel-placeholder" class="relative z-20 px-5 text-center text-white my-auto">
+                    <button onclick="toggleSimulatedReel()" class="w-16 h-16 mx-auto rounded-full bg-fieryOrange hover:bg-fieryHover text-white flex items-center justify-center shadow-glow-orange transition-transform hover:scale-110 mb-4 border-2 border-white/40">
+                      <i id="reel-play-icon" data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+                    </button>
+                    <div id="reel-caption-badge" class="inline-block px-3 py-1 rounded-full bg-cheddarGold text-deepNavy font-display font-bold text-xs uppercase tracking-widest mb-2">
+                      ADANA CEYHAN TANITIM
+                    </div>
+                    <h3 id="reel-caption-title" class="font-display font-bold text-3xl uppercase leading-none drop-shadow">
+                      ATEŞTEN GELEN LEZZET
+                    </h3>
+                    <p id="reel-caption-sub" class="text-xs text-white/80 mt-2 font-medium">
+                      Önizleme için oynatın veya kendi MP4 tanıtım videonuzu yükleyip sunum yapın.
+                    </p>
+                  </div>
+
+                  <!-- Bottom Reel Bar -->
+                  <div class="relative z-20 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <div class="text-xs font-extrabold">@sobigburgerceyhan</div>
+                        <div class="text-[11px] text-white/75">SO BIG BURGER • Ceyhan</div>
+                      </div>
+                      <button onclick="document.getElementById('local-video-input').click()" class="px-3 py-1.5 rounded-xl bg-fieryOrange hover:bg-fieryHover text-[11px] font-extrabold uppercase">
+                        Videonu Seç
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SITE MENU SECTION -->
+    <section id="site-menu" class="py-10 sm:py-14 bg-white border-y border-softBorder">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <!-- Section Header + Search -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-fieryOrange">ADANA CEYHAN GÜNCEL MENÜ</span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase text-deepNavy leading-none mt-1">LEZZET MENÜMÜZ</h2>
+          </div>
+          <div class="relative w-full md:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="site-search-input" type="text" placeholder="Burger, wrap, çıtır, içecek ara..." oninput="handleSiteSearch(this.value)" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-warmCream border border-softBorder focus:border-fieryOrange outline-none text-sm font-semibold" />
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="site-category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6 border-b border-softBorder">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Site Menu Grid Container -->
+        <div id="site-menu-container" class="space-y-10">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND STORY SECTION -->
+    <section id="site-story" class="py-12 sm:py-16 bg-warmCream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-fieryOrange">HİKAYEMİZ</span>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase text-deepNavy mt-1">BURGER DEDİĞİN SOBIG OLUR!</h2>
+          <p class="text-sm sm:text-base text-charcoal/75 mt-2">
+            "We Do It Well, You Make Us A Legend." — Her lokmada tazelik, ustalık ve yüksek ateşin lezzetini bir araya getiriyoruz.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-2xl p-6 border border-softBorder shadow-sm hover:border-fieryOrange transition-all">
+            <div class="w-12 h-12 rounded-xl bg-fieryOrange/10 text-fieryOrange flex items-center justify-center mb-4">
+              <i data-lucide="beef" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl uppercase text-deepNavy">%100 Dana Eti</h3>
+            <p class="text-sm text-charcoal/75 mt-1.5">Katkısız, günlük taze çekim %100 dana etinden el yapımı sulu burger köfteleri.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-softBorder shadow-sm hover:border-fieryOrange transition-all">
+            <div class="w-12 h-12 rounded-xl bg-cheddarGold/15 text-amber-600 flex items-center justify-center mb-4">
+              <i data-lucide="clock" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl uppercase text-deepNavy">8 Saat Tiftik</h3>
+            <p class="text-sm text-charcoal/75 mt-1.5">Ağır ateşte 8 saat fırınlanmış dana gerdan eti ve çift kat erimiş cheddar peyniri.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-softBorder shadow-sm hover:border-fieryOrange transition-all">
+            <div class="w-12 h-12 rounded-xl bg-deepNavy/10 text-deepNavy flex items-center justify-center mb-4">
+              <i data-lucide="chef-hat" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl uppercase text-deepNavy">İmza Soslar</h3>
+            <p class="text-sm text-charcoal/75 mt-1.5">Özel Spral, Relish, Chipotle ve sarımsaklı BBQ soslarımızı mutfağımızda günlük hazırlıyoruz.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-softBorder shadow-sm hover:border-fieryOrange transition-all">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-4">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl uppercase text-deepNavy">Sıcak & Çıtır</h3>
+            <p class="text-sm text-charcoal/75 mt-1.5">Sipariş anında pişen burgerler ve altın sarısı çıtır patateslerle masanızda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFICIAL 13-BRANCH TURKEY NETWORK GRID -->
+    <section id="site-branches" class="py-12 sm:py-16 bg-white border-t border-softBorder">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-fieryOrange">TÜRKİYE AĞIMIZ</span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase text-deepNavy mt-1">ŞUBELERİMİZ (13 NOKTA)</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-charcoal/70 font-semibold">
+            Detayları görmek için aktif bir şubeye tıklayın.
+          </p>
+        </div>
+
+        <!-- 4-Column Official Grid -->
+        <div id="branches-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Selected Branch Detail Panel -->
+        <div id="branch-detail-panel" class="mt-6 bg-warmCream rounded-2xl p-5 sm:p-7 border-2 border-deepNavy shadow-diner-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="site-contact" class="bg-deepNavy text-white pt-12 pb-24 sm:pb-12 mt-auto border-t-4 border-fieryOrange">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+          <div class="md:col-span-5">
+            <div class="font-display font-bold text-4xl uppercase tracking-wide">
+              SO BIG <span class="text-fieryOrange">BURGER</span>
+            </div>
+            <p class="text-sm text-slate-300 mt-3 max-w-sm leading-relaxed">
+              Adana Ceyhan Şubesi — Murat Göğebakan Kültür Merkezi Karşısı, Cumhuriyet Mah. Sepetçioğlu Bulvarı, 01950 Ceyhan/Adana.
+            </p>
+            <div class="flex flex-wrap gap-2.5 mt-5">
+              <a id="footer-ig-link" href="https://www.instagram.com/sobigburgerceyhan/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-fieryOrange text-xs font-extrabold transition-colors">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+                <span id="footer-ig-text">@sobigburgerceyhan</span>
+              </a>
+              <button onclick="openReservationModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-fieryOrange hover:bg-fieryHover text-xs font-extrabold transition-colors">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                <span>Masa Rezervasyonu</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-4 space-y-2.5">
+            <h3 class="font-display font-bold text-2xl uppercase text-cheddarGold">Çalışma Saatleri</h3>
+            <div class="text-sm text-slate-200 flex justify-between max-w-xs border-b border-white/10 pb-1.5">
+              <span>Pazartesi – Cumartesi</span>
+              <span id="footer-hours-weekday" class="font-bold text-white">10:00 – 23:00</span>
+            </div>
+            <div class="text-sm text-slate-200 flex justify-between max-w-xs">
+              <span>Pazar</span>
+              <span id="footer-hours-sunday" class="font-bold text-white">11:00 – 22:00</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-3 space-y-3">
+            <h3 class="font-display font-bold text-2xl uppercase text-cheddarGold">İletişim</h3>
+            <a id="footer-phone-link" href="tel:08507500999" class="flex items-center gap-2 text-lg font-extrabold hover:text-fieryOrange transition-colors">
+              <i data-lucide="phone-call" class="w-5 h-5 text-fieryOrange"></i>
+              <span id="footer-phone-text">0850 750 09 99</span>
+            </a>
+            <button onclick="switchMode('qr')" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-fieryOrange text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="qr-code" class="w-4 h-4"></i>
+              <span>QR Menüye Geç</span>
+            </button>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+          <span>© 2026 SO BIG BURGER — Adana Ceyhan Şubesi. Tüm hakları saklıdır.</span>
+          <span>Fiyatlara KDV dahildir.</span>
+        </div>
+      </div>
+    </footer>
+    <div class="diner-checker w-full"></div>
+  </div>
+
+
+  <!-- =========================================================================
+       MODE 2: QR MODU (DEDICATED MOBILE-FIRST APP EXPERIENCE)
+       ========================================================================= -->
+  <div id="view-qr" class="hidden min-h-screen bg-warmCream">
+    <!-- Subtle Desktop Presenter Bar (Only visible on md+ screens) -->
+    <div class="hidden md:flex items-center justify-between bg-deepNavy text-white px-5 py-2 text-xs font-bold border-b border-white/10">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-fieryOrange text-[10px] font-black uppercase">QR MODU</span>
+        <span class="text-slate-300">Müşteriler masadaki QR kodu okuttuğunda yalnızca bu hızlı menü ekranını görür.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="qr-frame-toggle-btn" onclick="toggleQrMobileFrame()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 flex items-center gap-1.5 transition-colors">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-cheddarGold"></i>
+          <span id="qr-frame-toggle-label">Mobil Önizleme</span>
+        </button>
+        <button onclick="switchMode('site')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-fieryOrange transition-colors">Web Sitesine Dön</button>
+        <button onclick="requestAdminMode()" class="px-3 py-1 rounded-lg bg-cheddarGold text-deepNavy font-extrabold hover:bg-amber-400 transition-colors">Yönetim Paneli</button>
+      </div>
+    </div>
+
+    <!-- QR App Wrapper (Can become centered mobile phone frame on desktop) -->
+    <div id="qr-app-shell" class="w-full min-h-screen transition-all duration-300">
+      <div id="qr-app-inner" class="w-full max-w-2xl mx-auto bg-warmCream min-h-screen flex flex-col relative pb-28">
+        <div class="diner-checker w-full shrink-0"></div>
+
+        <!-- Compact Sticky QR Header -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-softBorder px-3.5 py-3 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <!-- Compact Brand -->
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-deepNavy text-white flex items-center justify-center font-display font-bold text-lg shrink-0 border-2 border-fieryOrange">
+                SB
+              </div>
+              <div class="min-w-0">
+                <div class="font-display font-bold text-lg leading-none text-deepNavy truncate">SO BIG <span class="text-fieryOrange">BURGER</span></div>
+                <div class="text-[11px] font-bold text-slate-500 truncate">Adana Ceyhan • QR Menü</div>
+              </div>
+            </div>
+
+            <!-- Table Selector Pill & Quick Actions -->
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="openTablePickerModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-fieryOrange/10 border border-fieryOrange/30 text-fieryOrange text-xs font-extrabold">
+                <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
+                <span id="qr-active-table-label">Masa S2</span>
+              </button>
+              <button onclick="switchMode('site')" class="md:hidden p-2 rounded-xl bg-warmCream border border-softBorder text-deepNavy" title="Web Sitesi">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+              </button>
+              <button onclick="requestAdminMode()" class="md:hidden p-2 rounded-xl bg-warmCream border border-softBorder text-deepNavy" title="Yönetim Paneli">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sticky Search + Quick Filter Chips -->
+          <div class="mt-3 flex items-center gap-2">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="qr-search-input" type="text" placeholder="Menüde hızlı ara..." oninput="handleQrSearch(this.value)" class="w-full pl-9 pr-3 py-2 rounded-xl bg-warmCream border border-softBorder focus:border-fieryOrange outline-none text-xs font-semibold" />
+            </div>
+          </div>
+
+          <!-- Quick Filters -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-2.5 pb-1">
+            <button onclick="setQrQuickFilter('all')" data-qr-qf="all" class="qr-qf-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold bg-deepNavy text-white">Tümü</button>
+            <button onclick="setQrQuickFilter('bestseller')" data-qr-qf="bestseller" class="qr-qf-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold bg-warmCream text-deepNavy border border-softBorder">🔥 Çok Satanlar</button>
+            <button onclick="setQrQuickFilter('spicy')" data-qr-qf="spicy" class="qr-qf-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold bg-warmCream text-deepNavy border border-softBorder">🌶️ Acılı</button>
+            <button onclick="setQrQuickFilter('menuler')" data-qr-qf="menuler" class="qr-qf-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold bg-warmCream text-deepNavy border border-softBorder">💰 Ekonomik</button>
+          </div>
+
+          <!-- Horizontally Scrollable Category Chips with Live Counts -->
+          <div id="qr-category-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-2 pt-2 border-t border-softBorder">
+            <!-- Populated by JS -->
+          </div>
+        </header>
+
+        <!-- Compact One-Handed QR Menu List -->
+        <main id="qr-menu-list" class="p-3.5 space-y-6 flex-1">
+          <!-- Populated by JS -->
+        </main>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       MODE 3: YÖNETİM PANELİ (LIVE ADMIN PANEL)
+       ========================================================================= -->
+  <div id="view-admin" class="hidden min-h-screen bg-slate-50 flex flex-col">
+    <!-- Admin Top Header -->
+    <header class="sticky top-0 z-40 bg-deepNavy text-white border-b-2 border-fieryOrange px-4 sm:px-6 py-3.5 shadow-md">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-fieryOrange text-white flex items-center justify-center font-display font-bold text-xl">
+            SB
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide leading-none">YÖNETİM PANELİ</h1>
+              <span id="sync-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span id="sync-status-text">Canlı Senkronize</span>
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 mt-0.5">SO BIG BURGER — Adana Ceyhan Şubesi</p>
+          </div>
+        </div>
+
+        <!-- Quick Mode Return Buttons -->
+        <div class="flex items-center gap-2">
+          <button onclick="switchMode('site')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold flex items-center gap-1.5 transition-colors">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Web Sitesini Gör</span>
+          </button>
+          <button onclick="switchMode('qr')" class="px-3 py-2 rounded-xl bg-fieryOrange hover:bg-fieryHover text-xs font-extrabold flex items-center gap-1.5 transition-colors">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>QR Menüyü Gör</span>
+          </button>
+          <button onclick="lockAdmin()" class="p-2 rounded-xl bg-white/10 hover:bg-red-500 text-white transition-colors" title="Panelden Çık / Kilitle">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Navigation Tabs -->
+    <div class="bg-white border-b border-slate-200 px-4 sm:px-6 sticky top-[68px] z-30">
+      <div class="max-w-7xl mx-auto flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button onclick="setAdminTab('products')" data-admin-tab="products" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-extrabold border-b-2 border-fieryOrange text-fieryOrange flex items-center gap-2 shrink-0">
+          <i data-lucide="tag" class="w-4 h-4"></i>
+          <span>Fiyat & Ürün Yönetimi</span>
+        </button>
+        <button onclick="setAdminTab('categories')" data-admin-tab="categories" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-deepNavy flex items-center gap-2 shrink-0">
+          <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+          <span>Kategori Yönetimi</span>
+        </button>
+        <button onclick="setAdminTab('qr-studio')" data-admin-tab="qr-studio" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-deepNavy flex items-center gap-2 shrink-0">
+          <i data-lucide="qr-code" class="w-4 h-4"></i>
+          <span>QR Masa Kartı Stüdyosu</span>
+        </button>
+        <button onclick="setAdminTab('settings')" data-admin-tab="settings" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-deepNavy flex items-center gap-2 shrink-0">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Şube & Site Ayarları</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Content Container -->
+    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+
+      <!-- TAB A: FİYAT & ÜRÜN YÖNETİMİ -->
+      <section id="admin-tab-products" class="space-y-6">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500 uppercase">Toplam Ürün</div>
+            <div id="kpi-total-items" class="font-display font-bold text-3xl text-deepNavy mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500 uppercase">Aktif Ürün</div>
+            <div id="kpi-active-items" class="font-display font-bold text-3xl text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500 uppercase">Tükendi (Pasif)</div>
+            <div id="kpi-out-items" class="font-display font-bold text-3xl text-fieryOrange mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500 uppercase">Kategori Sayısı</div>
+            <div id="kpi-total-cats" class="font-display font-bold text-3xl text-cheddarGold mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Bulk Price Update Tool (Toplu Zam / İndirim) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-fieryOrange/10 text-fieryOrange flex items-center justify-center">
+                <i data-lucide="percent" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-lg uppercase text-deepNavy leading-none">Toplu Fiyat Güncelleme (Zam / İndirim)</h2>
+                <p class="text-xs text-slate-500">Tüm menüye veya seçili kategoriye tek tıkla oran uygulayın.</p>
+              </div>
+            </div>
+            <button id="bulk-undo-btn" onclick="undoBulkPriceUpdate()" class="hidden px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold hover:bg-amber-200 transition-colors">
+              Son Toplu İşlemi Geri Al
+            </button>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Hedef Kategori</label>
+              <select id="bulk-target-cat" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Oran (%)</label>
+              <input id="bulk-percent" type="number" value="10" step="1" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange" placeholder="+10 veya -5" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Yuvarlama</label>
+              <select id="bulk-rounding" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange">
+                <option value="5">5₺ Katına Yuvarla</option>
+                <option value="10">10₺ Katına Yuvarla</option>
+                <option value="1">Tam Sayıya Yuvarla</option>
+              </select>
+            </div>
+            <div class="lg:col-span-2 flex gap-2">
+              <button onclick="applyBulkPriceUpdate()" class="flex-1 py-2.5 px-4 rounded-xl bg-deepNavy hover:bg-fieryOrange text-white text-xs font-extrabold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5">
+                <i data-lucide="zap" class="w-4 h-4"></i>
+                <span>Toplu Uygula</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Toolbar -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="flex flex-1 gap-2">
+            <div class="relative flex-1 max-w-sm">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="admin-search" type="text" placeholder="Ürün adı veya açıklama ara..." oninput="renderAdminProducts()" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold outline-none focus:border-fieryOrange" />
+            </div>
+            <select id="admin-cat-filter" onchange="renderAdminProducts()" class="px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <button onclick="openProductModal()" class="px-4 py-2.5 rounded-xl bg-fieryOrange hover:bg-fieryHover text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-colors">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Yeni Ürün Ekle</span>
+          </button>
+        </div>
+
+        <!-- Product Management List (Instant Inline Price Editing) -->
+        <div id="admin-products-list" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- TAB B: KATEGORİ YÖNETİMİ -->
+      <section id="admin-tab-categories" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+          <div class="flex-1">
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Yeni Kategori Adı</label>
+            <input id="new-cat-name" type="text" placeholder="Örn: Tatlılar, Özel Soslar..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange" />
+          </div>
+          <button onclick="addNewCategory()" class="px-5 py-2.5 rounded-xl bg-fieryOrange hover:bg-fieryHover text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
+            <i data-lucide="folder-plus" class="w-4 h-4"></i>
+            <span>Kategori Ekle</span>
+          </button>
+        </div>
+
+        <div id="admin-categories-list" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- TAB C: QR MASA KARTI STÜDYOSU -->
+      <section id="admin-tab-qr-studio" class="hidden">
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Studio Controls -->
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl uppercase text-deepNavy">QR Masa Kartı Stüdyosu</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Adana Ceyhan şubesi masaları için baskıya hazır, taranabilir QR kartları oluşturun.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Temel Web Adresi (URL)</label>
+              <input id="studio-base-url" type="url" oninput="updateStudioQr()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold outline-none focus:border-fieryOrange" />
+              <button onclick="useLiveStudioUrl()" class="mt-1.5 text-xs font-bold text-fieryOrange hover:underline inline-flex items-center gap-1">
+                <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                <span>Mevcut canlı sayfa adresini kullan</span>
+              </button>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Masa Numarası / Etiketi</label>
+              <input id="studio-table-no" type="text" value="S2" placeholder="Örn: S2, B1, Bahçe 3" oninput="updateStudioQr()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-extrabold uppercase outline-none focus:border-fieryOrange" />
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button onclick="setStudioTable('S1')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-deepNavy hover:text-white text-xs font-bold transition-colors">S1</button>
+                <button onclick="setStudioTable('S2')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-deepNavy hover:text-white text-xs font-bold transition-colors">S2</button>
+                <button onclick="setStudioTable('B1')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-deepNavy hover:text-white text-xs font-bold transition-colors">B1</button>
+                <button onclick="setStudioTable('BAHÇE 3')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-deepNavy hover:text-white text-xs font-bold transition-colors">BAHÇE 3</button>
+                <button onclick="setStudioTable('')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-deepNavy hover:text-white text-xs font-bold transition-colors">Genel (Masasız)</button>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">QR Kodun Yönlendireceği Link:</div>
+              <div id="studio-final-url" class="text-xs font-mono font-bold text-fieryOrange break-all mt-1"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <button onclick="downloadStudioQrPng()" class="py-3 px-4 rounded-xl bg-fieryOrange hover:bg-fieryHover text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-colors">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>PNG Olarak İndir</span>
+              </button>
+              <button onclick="window.print()" class="py-3 px-4 rounded-xl bg-deepNavy hover:bg-deepNavy/90 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>Kartı Yazdır</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Printable Table Tent Preview -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div id="print-tent-card" class="w-full max-w-[340px] bg-warmCream text-deepNavy rounded-3xl border-2 border-deepNavy shadow-diner overflow-hidden text-center">
+              <div class="diner-checker w-full"></div>
+              <div class="p-6">
+                <div class="inline-block bg-deepNavy text-white px-5 py-1.5 rounded-full font-display font-bold text-2xl tracking-wider uppercase">
+                  SO BIG <span class="text-fieryOrange">BURGER</span>
+                </div>
+                <div class="text-[11px] font-extrabold uppercase tracking-widest text-fieryOrange mt-2">ADANA CEYHAN ŞUBESİ</div>
+
+                <div id="studio-tent-table-wrap" class="mt-3">
+                  <span id="studio-tent-table-text" class="inline-block px-4 py-1 rounded-full bg-fieryOrange text-white font-display font-bold text-lg uppercase tracking-widest">MASA S2</span>
+                </div>
+
+                <p class="font-display font-bold text-xl uppercase tracking-wide text-deepNavy mt-4 mb-3">
+                  DİJİTAL MENÜ İÇİN OKUTUN
+                </p>
+
+                <div class="inline-flex items-center justify-center p-3.5 bg-white rounded-2xl border-2 border-deepNavy shadow-sm">
+                  <div id="studio-qrcode-box"></div>
+                </div>
+
+                <p class="font-display font-bold text-lg uppercase tracking-wider text-fieryOrange mt-4">
+                  BÜYÜK DÜŞÜN. BÜYÜK YE.
+                </p>
+                <p id="studio-tent-footer" class="text-xs font-bold text-deepNavy/75 mt-1">@sobigburgerceyhan • 0850 750 09 99</p>
+              </div>
+              <div class="diner-checker w-full"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB D: ŞUBE & SİTE AYARLARI -->
+      <section id="admin-tab-settings" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="font-display font-bold text-2xl uppercase text-deepNavy">Adana Ceyhan Şube & Site Bilgileri</h2>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Telefon</label>
+              <input id="set-phone" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">WhatsApp Sipariş Numarası (905...)</label>
+              <input id="set-whatsapp" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Instagram Kullanıcı Adı</label>
+              <input id="set-instagram" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Çalışma Saatleri (Hafta İçi / Cmt)</label>
+              <input id="set-hours" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Şube Adresi</label>
+              <input id="set-address" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange" />
+            </div>
+            <div class="sm:col-span-2">
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-bold text-slate-500 uppercase">Üst Duyuru Bandı Metni</label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-deepNavy cursor-pointer">
+                  <input id="set-announcement-active" type="checkbox" class="rounded accent-fieryOrange w-4 h-4" />
+                  <span>Duyuru Bandı Aktif</span>
+                </label>
+              </div>
+              <input id="set-announcement" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Hero Ana Başlık</label>
+              <input id="set-hero-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Yönetim Paneli PIN Kodu</label>
+              <input id="set-pin" type="text" maxlength="8" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-extrabold tracking-widest outline-none focus:border-fieryOrange" />
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button onclick="saveBranchSettings()" class="px-6 py-3 rounded-xl bg-fieryOrange hover:bg-fieryHover text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition-colors">
+              Ayarları Kaydet
+            </button>
+          </div>
+        </div>
+
+        <!-- Backup & Reset Card -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h3 class="font-display font-bold text-xl uppercase text-deepNavy mb-1">Yedekle & Geri Yükle</h3>
+          <p class="text-xs text-slate-500 mb-4">Menünüzü JSON dosyası olarak dışa aktarın, başka bir yedekten geri yükleyin veya orijinal fiyatlara dönün.</p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="exportMenuJson()" class="px-4 py-2.5 rounded-xl bg-deepNavy hover:bg-deepNavy/90 text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>JSON Dışa Aktar</span>
+            </button>
+            <button onclick="document.getElementById('import-json-input').click()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-deepNavy text-xs font-extrabold uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span>JSON İçe Aktar</span>
+            </button>
+            <input id="import-json-input" type="file" accept="application/json" class="hidden" onchange="importMenuJson(event)" />
+            <button onclick="openConfirmModal('Orijinal Menüye Sıfırla', 'Tüm fiyat ve ürün değişiklikleriniz sıfırlanıp orijinal SO BIG BURGER menüsüne dönülecektir. Onaylıyor musunuz?', resetToDefaultMenu)" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-extrabold uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Orijinal Menü Fiyatlarına Sıfırla</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+  <!-- =========================================================================
+       SHARED FLOATING BOTTOM TRAY BAR (SITE & QR MODES)
+       ========================================================================= -->
+  <div id="floating-tray-bar" class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:w-96 z-40 transition-transform duration-300 translate-y-28">
+    <button onclick="openTray()" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-fieryOrange hover:bg-fieryHover text-white shadow-2xl border-2 border-deepNavy transition-colors">
+      <div class="flex items-center gap-3">
+        <span id="floating-tray-count" class="w-8 h-8 rounded-xl bg-deepNavy text-white font-display font-bold text-lg flex items-center justify-center">0</span>
+        <div class="text-left">
+          <div class="text-xs font-extrabold uppercase tracking-wider">Tepsim • Sipariş Özeti</div>
+          <div class="text-[11px] text-white/85">Garsona göstermek veya WhatsApp için dokun</div>
+        </div>
+      </div>
+      <div id="floating-tray-total" class="font-display font-bold text-2xl tracking-wide">0₺</div>
+    </button>
+  </div>
+
+
+  <!-- =========================================================================
+       MODALS (TRAY DRAWER, WAITER DISPLAY, PIN LOCK, PRODUCT EDIT, RESERVATION, TABLE PICKER, CONFIRM)
+       ========================================================================= -->
+
+  <!-- 1. ORDER TRAY BOTTOM-SHEET / DRAWER -->
+  <div id="tray-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeTray()" class="absolute inset-0 bg-deepNavy/60 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 bottom-0 top-12 sm:top-0 w-full sm:max-w-md bg-warmCream rounded-t-3xl sm:rounded-none border-t-2 sm:border-t-0 sm:border-l-2 border-deepNavy flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 bg-deepNavy text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-fieryOrange"></i>
+          <div>
+            <h3 class="font-display font-bold text-2xl uppercase leading-none">TEPSİM</h3>
+            <p class="text-[11px] text-slate-300 mt-0.5">SO BIG BURGER • Adana Ceyhan</p>
+          </div>
+        </div>
+        <button onclick="closeTray()" class="p-2 rounded-xl bg-white/10 hover:bg-fieryOrange transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="tray-items-list" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+
+      <div class="p-4 bg-white border-t border-softBorder space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Masa No</label>
+            <input id="tray-table-input" type="text" value="S2" placeholder="Örn: S2, B1" class="w-full px-3 py-2 rounded-xl bg-warmCream border border-softBorder text-sm font-extrabold uppercase outline-none focus:border-fieryOrange" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Sipariş Notu</label>
+            <input id="tray-note-input" type="text" placeholder="Turşusuz olsun..." class="w-full px-3 py-2 rounded-xl bg-warmCream border border-softBorder text-sm font-semibold outline-none focus:border-fieryOrange" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-softBorder">
+          <span class="text-xs font-extrabold uppercase text-slate-500">Genel Toplam</span>
+          <span id="tray-total-price" class="font-display font-bold text-3xl text-fieryOrange">0₺</span>
+        </div>
+
+        <button onclick="openWaiterView()" class="w-full py-3.5 rounded-xl bg-fieryOrange hover:bg-fieryHover text-white font-display font-bold text-xl uppercase tracking-wider flex items-center justify-center gap-2 shadow-diner-sm transition-all">
+          <i data-lucide="eye" class="w-5 h-5"></i>
+          <span>Garsona Göster</span>
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="sendWhatsAppOrder()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase flex items-center justify-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>WhatsApp ile Gönder</span>
+          </button>
+          <button onclick="copyOrderText()" class="py-2.5 rounded-xl bg-deepNavy hover:bg-deepNavy/90 text-white text-xs font-extrabold uppercase flex items-center justify-center gap-1.5 transition-colors">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Siparişi Kopyala</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 2. FULL-SCREEN HIGH-CONTRAST WAITER DISPLAY ("GARSONA GÖSTER") -->
+  <div id="waiter-modal" class="fixed inset-0 z-[60] hidden bg-deepNavy text-white flex flex-col">
+    <div class="p-4 sm:p-6 flex items-center justify-between border-b border-white/15">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-widest text-cheddarGold">SO BIG BURGER • ADANA CEYHAN</div>
+        <h2 id="waiter-table-title" class="font-display font-bold text-4xl sm:text-5xl uppercase mt-0.5">MASA S2</h2>
+      </div>
+      <button onclick="closeWaiterView()" class="px-5 py-2.5 rounded-xl bg-fieryOrange text-white font-extrabold text-sm uppercase">Kapat</button>
+    </div>
+    <div id="waiter-items-container" class="flex-1 overflow-y-auto p-5 sm:p-8 space-y-3.5 max-w-2xl w-full mx-auto"></div>
+    <div class="p-5 sm:p-6 bg-black/30 border-t border-white/15">
+      <div class="max-w-2xl mx-auto flex items-center justify-between">
+        <span class="font-display font-bold text-2xl uppercase text-slate-300">TOPLAM TUTAR</span>
+        <span id="waiter-total" class="font-display font-bold text-5xl text-cheddarGold">0₺</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ADMIN PIN LOCK MODAL -->
+  <div id="pin-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+    <div onclick="closePinModal()" class="absolute inset-0 bg-deepNavy/75 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-sm bg-white rounded-3xl border-2 border-deepNavy p-6 shadow-2xl text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-deepNavy text-cheddarGold flex items-center justify-center mb-3">
+        <i data-lucide="shield-check" class="w-7 h-7"></i>
+      </div>
+      <h3 class="font-display font-bold text-3xl uppercase text-deepNavy">YÖNETİM PANELİ</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4">Fiyatları ve menüyü güncellemek için PIN kodunu girin.</p>
+
+      <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="PIN Kodu (0195)" onkeydown="if(event.key==='Enter') verifyPin()" class="w-full text-center text-2xl font-extrabold tracking-[0.4em] py-3 rounded-xl bg-warmCream border-2 border-softBorder focus:border-fieryOrange outline-none mb-2" />
+      <p id="pin-error" class="hidden text-xs font-bold text-red-600 mb-2">Hatalı PIN kodu! Tekrar deneyin.</p>
+      <p class="text-[11px] font-bold text-slate-400 mb-4">Demo PIN: <span class="text-deepNavy font-extrabold">0195</span> (Ceyhan Posta Kodu)</p>
+
+      <div class="space-y-2">
+        <button onclick="verifyPin()" class="w-full py-3 rounded-xl bg-deepNavy hover:bg-fieryOrange text-white font-extrabold text-xs uppercase tracking-wider transition-colors">
+          Giriş Yap
+        </button>
+        <button onclick="quickDemoAdminLogin()" class="w-full py-2.5 rounded-xl bg-cheddarGold/20 hover:bg-cheddarGold/30 text-deepNavy font-extrabold text-xs uppercase tracking-wider transition-colors">
+          ⚡ Hızlı Demo Girişi (Tek Tık)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PRODUCT ADD / FULL EDIT MODAL -->
+  <div id="product-modal" class="fixed inset-0 z-[60] hidden overflow-y-auto">
+    <div onclick="closeProductModal()" class="fixed inset-0 bg-deepNavy/70 backdrop-blur-sm"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="relative w-full max-w-lg bg-white rounded-3xl border-2 border-deepNavy shadow-2xl overflow-hidden">
+        <div class="p-4 sm:p-5 bg-deepNavy text-white flex items-center justify-between">
+          <h3 id="product-modal-title" class="font-display font-bold text-2xl uppercase">Ürün Düzenle</h3>
+          <button onclick="closeProductModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-fieryOrange"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <input id="pm-id" type="hidden" />
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Ürün Adı</label>
+              <input id="pm-name" type="text" placeholder="Örn: Smash Burger" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Kategori</label>
+              <select id="pm-category" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Fiyatlandırma Tipi</label>
+              <select id="pm-pricing-type" onchange="toggleProductModalPricing()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold outline-none focus:border-fieryOrange">
+                <option value="single">Tek Fiyat</option>
+                <option value="ml">M / L Boy</option>
+                <option value="ettavuk">Et / Tavuk</option>
+                <option value="tamyarim">Tam / Yarım</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Price Inputs -->
+          <div id="pm-price-inputs" class="grid grid-cols-2 gap-3 bg-warmCream p-3.5 rounded-xl border border-softBorder">
+            <!-- Populated by JS -->
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Açıklama / İçindekiler</label>
+            <textarea id="pm-desc" rows="2" placeholder="Malzemeleri yazın..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium outline-none focus:border-fieryOrange"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Özel Görsel URL (Opsiyonel)</label>
+            <input id="pm-image" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium outline-none focus:border-fieryOrange" />
+          </div>
+
+          <div class="flex flex-wrap gap-4 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-deepNavy cursor-pointer">
+              <input id="pm-bestseller" type="checkbox" class="w-4 h-4 accent-fieryOrange" /> 🔥 Çok Satan
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-deepNavy cursor-pointer">
+              <input id="pm-spicy" type="checkbox" class="w-4 h-4 accent-fieryOrange" /> 🌶️ Acılı
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-deepNavy cursor-pointer">
+              <input id="pm-new" type="checkbox" class="w-4 h-4 accent-fieryOrange" /> ✨ Yeni
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 cursor-pointer">
+              <input id="pm-instock" type="checkbox" checked class="w-4 h-4 accent-emerald-600" /> Stokta Var (Aktif)
+            </label>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+            <button onclick="closeProductModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold uppercase">İptal</button>
+            <button onclick="saveProductFromModal()" class="px-6 py-2.5 rounded-xl bg-fieryOrange hover:bg-fieryHover text-white text-xs font-extrabold uppercase">Kaydet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. RESERVATION MODAL (CEYHAN) -->
+  <div id="reservation-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+    <div onclick="closeReservationModal()" class="absolute inset-0 bg-deepNavy/70 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md bg-white rounded-3xl border-2 border-deepNavy shadow-2xl overflow-hidden">
+      <div class="p-5 bg-deepNavy text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-cheddarGold">ADANA CEYHAN ŞUBESİ</span>
+          <h3 class="font-display font-bold text-2xl uppercase">MASA REZERVASYONU</h3>
+        </div>
+        <button onclick="closeReservationModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-fieryOrange"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Ad Soyad</label>
+          <input id="res-name" type="text" placeholder="Adınız Soyadınız" class="w-full px-3.5 py-2.5 rounded-xl bg-warmCream border border-softBorder text-sm font-bold outline-none focus:border-fieryOrange" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Kişi Sayısı</label>
+            <select id="res-guests" class="w-full px-3 py-2.5 rounded-xl bg-warmCream border border-softBorder text-sm font-bold outline-none focus:border-fieryOrange">
+              <option>2 Kişi</option><option>3 Kişi</option><option>4 Kişi</option><option>5-6 Kişi</option><option>7+ Kişi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Saat</label>
+            <input id="res-time" type="time" value="19:30" class="w-full px-3 py-2.5 rounded-xl bg-warmCream border border-softBorder text-sm font-bold outline-none focus:border-fieryOrange" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Notunuz (Opsiyonel)</label>
+          <input id="res-note" type="text" placeholder="Bahçe masası, doğum günü..." class="w-full px-3.5 py-2.5 rounded-xl bg-warmCream border border-softBorder text-sm font-semibold outline-none focus:border-fieryOrange" />
+        </div>
+        <button onclick="submitReservation()" class="w-full py-3.5 rounded-xl bg-fieryOrange hover:bg-fieryHover text-white font-display font-bold text-lg uppercase tracking-wider shadow-diner-sm transition-all">
+          WhatsApp ile Rezervasyon Oluştur
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. TABLE PICKER MODAL (QR MODE) -->
+  <div id="table-picker-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+    <div onclick="closeTablePickerModal()" class="absolute inset-0 bg-deepNavy/70 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-xs bg-white rounded-3xl border-2 border-deepNavy p-5 shadow-2xl">
+      <h3 class="font-display font-bold text-2xl uppercase text-deepNavy mb-1">Masa Seçin</h3>
+      <p class="text-xs text-slate-500 mb-3">Sipariş özetinde görünecek masa numaranızı seçin.</p>
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <button onclick="selectActiveTable('S1')" class="py-2 rounded-xl bg-warmCream hover:bg-fieryOrange hover:text-white font-extrabold text-xs border border-softBorder transition-colors">S1</button>
+        <button onclick="selectActiveTable('S2')" class="py-2 rounded-xl bg-warmCream hover:bg-fieryOrange hover:text-white font-extrabold text-xs border border-softBorder transition-colors">S2</button>
+        <button onclick="selectActiveTable('S3')" class="py-2 rounded-xl bg-warmCream hover:bg-fieryOrange hover:text-white font-extrabold text-xs border border-softBorder transition-colors">S3</button>
+        <button onclick="selectActiveTable('B1')" class="py-2 rounded-xl bg-warmCream hover:bg-fieryOrange hover:text-white font-extrabold text-xs border border-softBorder transition-colors">B1</button>
+        <button onclick="selectActiveTable('B2')" class="py-2 rounded-xl bg-warmCream hover:bg-fieryOrange hover:text-white font-extrabold text-xs border border-softBorder transition-colors">B2</button>
+        <button onclick="selectActiveTable('BAHÇE 1')" class="py-2 rounded-xl bg-warmCream hover:bg-fieryOrange hover:text-white font-extrabold text-xs border border-softBorder transition-colors">BAHÇE 1</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="custom-table-input" type="text" placeholder="Özel Masa (Örn: S5)" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold uppercase outline-none focus:border-fieryOrange" />
+        <button onclick="selectActiveTable(document.getElementById('custom-table-input').value || 'S2')" class="px-4 py-2 rounded-xl bg-deepNavy text-white text-xs font-extrabold">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. CUSTOM CONFIRMATION MODAL (No browser confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
+    <div onclick="closeConfirmModal()" class="absolute inset-0 bg-deepNavy/75 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-sm bg-white rounded-3xl border-2 border-deepNavy p-6 shadow-2xl">
+      <h3 id="confirm-title" class="font-display font-bold text-2xl uppercase text-deepNavy">Onay</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 mt-2 mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold uppercase">Vazgeç</button>
+        <button id="confirm-ok-btn" class="px-5 py-2 rounded-xl bg-fieryOrange hover:bg-fieryHover text-white text-xs font-extrabold uppercase">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-5 py-3 rounded-2xl bg-deepNavy text-white text-xs sm:text-sm font-extrabold shadow-xl flex items-center gap-2 border border-white/15">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-cheddarGold shrink-0"></i>
+      <span id="toast-msg">İşlem kaydedildi</span>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT (STATE, DATA, FIREBASE SYNC, ALL 3 MODES)
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================================
+       1. OFFICIAL 13-BRANCH TURKEY NETWORK DATA
+       ========================================================================= */
+    const BRANCHES = [
+      { id: 'bodrum-merkez', name: 'Bodrum Merkez Şube', address: 'Eskiçeşme, Neyzen Tevfik Cd. No:148 Zemin Kat, 48400 Bodrum/Muğla', active: true, hours: '10:00 – 23:00', phone: '0850 750 09 99', mapQuery: 'SO BIG BURGER Bodrum Merkez' },
+      { id: 'bodrum-turgutreis', name: 'Bodrum Turgutreis Dmarin Şube', address: 'Turgutreis, 48960 Bodrum/Muğla', active: true, hours: '10:00 – 23:00', phone: '0850 750 09 99', mapQuery: 'SO BIG BURGER Turgutreis Dmarin' },
+      { id: 'bodrum-bitez', name: 'Bodrum Bitez Şube', address: 'Çok Yakında', active: false },
+      { id: 'adana-ugur-mumcu', name: 'Uğur Mumcu | Adana', address: 'Uğur Mumcu Blv, Güzelyalı, 01170 11 B, 01150 Çukurova/Adana', active: true, hours: '10:00 – 23:00', phone: '0850 750 09 99', mapQuery: 'SO BIG BURGER Uğur Mumcu Adana' },
+      { id: 'adana-aliye', name: 'Adana Aliye İzzet Begoviç Şube', address: 'Çok Yakında', active: false },
+      { id: 'adana-ceyhan', name: 'Adana Ceyhan Şube', address: 'Murat Göğebakan Kültür Merkezi Karşısı, Cumhuriyet Mah. Sepetçioğlu Bulvarı, 01950 Ceyhan/Adana', active: true, hours: 'Pzt-Cmt 10:00–23:00 | Paz 11:00–22:00', phone: '0850 750 09 99', mapQuery: 'Murat Göğebakan Kültür Merkezi Ceyhan Adana' },
+      { id: 'iskenderun-karaagac', name: 'İskenderun Karaağaç Şube', address: 'Vakıfpark Evleri, Karaağaç Mah. Uğur Mumcu Cad. Karşısı No:281, 31285 Arsuz/Hatay', active: true, hours: '10:00 – 23:00', phone: '0850 750 09 99', mapQuery: 'SO BIG BURGER Karaağaç Arsuz' },
+      { id: 'iskenderun-merkez', name: 'İskenderun Merkez Şube', address: 'Çok Yakında', active: false },
+      { id: 'iskenderun-dortyol', name: 'İskenderun Dörtyol Şube', address: 'Numune Evler, Fevzi Çakmak Cd. 18/A, 31600 Dörtyol/Hatay', active: true, hours: '10:00 – 23:00', phone: '0850 750 09 99', mapQuery: 'SO BIG BURGER Dörtyol Hatay' },
+      { id: 'antalya', name: 'Antalya SoBig Şube', address: 'Çok Yakında', active: false },
+      { id: 'anamur', name: 'Anamur SoBig Şube', address: 'Çok Yakında', active: false },
+      { id: 'isparta', name: 'Isparta Şube', address: 'Çok Yakında', active: false },
+      { id: 'kocaeli', name: 'Kocaeli İzmit Operasyon Merkezi', address: 'Çok Yakında', active: false }
+    ];
+
+    /* =========================================================================
+       2. DEFAULT COMPLETE SO BIG BURGER MENU DATASET (EXACT PRICES)
+       ========================================================================= */
+    function getDefaultData() {
+      return {
+        settings: {
+          branchName: 'Adana Ceyhan Şubesi',
+          phone: '0850 750 09 99',
+          whatsapp: '908507500999',
+          instagram: '@sobigburgerceyhan',
+          address: 'Murat Göğebakan Kültür Merkezi Karşısı, Cumhuriyet Mah. Sepetçioğlu Bulvarı, 01950 Ceyhan/Adana',
+          hoursWeekday: '10:00 – 23:00',
+          hoursSunday: '11:00 – 22:00',
+          announcement: "Ceyhan Şubemize Özel: 2'li Öğrenci Menü ve Taze El Yapımı Soslar!",
+          announcementActive: true,
+          heroTitle: 'BÜYÜK DÜŞÜN. BÜYÜK YE.',
+          adminPin: '0195'
+        },
+        categories: [
+          { id: 'best-burgers', name: 'SO BIG Best Burgers', active: true },
+          { id: 'classic-burgers', name: 'Classic Burgers', active: true },
+          { id: 'menuler', name: 'Menüler', active: true },
+          { id: 'crazy-chicken', name: 'Crazy Fried Chicken Burgers', active: true },
+          { id: 'wraps', name: 'SO BIG Wraps', active: true },
+          { id: 'hot-dog', name: '%100 Dana Hot Dog', active: true },
+          { id: 'baslangiclar', name: 'Başlangıçlar', active: true },
+          { id: 'icecekler', name: 'İçecekler', active: true }
+        ],
+        items: [
+          // 1. SO BIG Best Burgers
+          { id: 'bb-1', catId: 'best-burgers', name: 'So Big Burger + Patates', desc: 'Çift Kat %100 Dana Burger Eti, Marul, Domates, Turşu, Çift Kat Peynir', pricingType: 'single', prices: { Tek: 700 }, inStock: true, bestseller: true, spicy: false, isNew: false, image: '' },
+          { id: 'bb-2', catId: 'best-burgers', name: 'Tiftik Burger + Patates', desc: '8 Saat Fırınlanmış Dana Gerdan Eti, Çift Kat Cheddar Peyniri - 120 gr', pricingType: 'single', prices: { Tek: 700 }, inStock: true, bestseller: true, spicy: false, isNew: false, image: '' },
+          { id: 'bb-3', catId: 'best-burgers', name: 'Lokum Burger', desc: 'Marine edilmiş Dana Bonfile Dilimleri, Küp Doğranmış Mor Soğan, Burger Peynirleri', pricingType: 'single', prices: { Tek: 700 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bb-4', catId: 'best-burgers', name: 'Ananas Burger', desc: 'Relish Sos, Dilimlenmiş Ananas, Marul, Turşu, Domates, Burger Peynirleri', pricingType: 'single', prices: { Tek: 465 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bb-5', catId: 'best-burgers', name: 'Chipotle Burger', desc: 'Karamelize Soğan, Turşu, Domates, Acı Sos, Çift Kat Peynir', pricingType: 'ml', prices: { M: 450, L: 680 }, inStock: true, bestseller: false, spicy: true, isNew: false, image: '' },
+          { id: 'bb-6', catId: 'best-burgers', name: 'Smash Burger', desc: 'Çift Cheddar, Küp Doğranmış Mor Soğan, Relish Sos', pricingType: 'ml', prices: { M: 400, L: 630 }, inStock: true, bestseller: true, spicy: false, isNew: false, image: '' },
+          { id: 'bb-7', catId: 'best-burgers', name: 'Füme Burger', desc: 'Füme Kaburga Dilimleri, Küp Doğranmış Mor Soğan, Cheddar ve Sos', pricingType: 'ml', prices: { M: 475, L: 700 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bb-8', catId: 'best-burgers', name: 'Hellim Burger', desc: 'Relish Sos, Domates, Marul, Turşu, Izgara Hellim Peyniri', pricingType: 'ml', prices: { M: 430, L: 660 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+
+          // 2. Classic Burgers
+          { id: 'cb-1', catId: 'classic-burgers', name: 'Hamburger', desc: '%100 Dana Eti, Marul, Domates, Turşu, Burger Peynirleri, Spral Sos', pricingType: 'ml', prices: { M: 370, L: 600 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'cb-2', catId: 'classic-burgers', name: 'Cheese Burger', desc: '%100 Dana Eti, Marul, Domates, Turşu, Burger Peynirleri', pricingType: 'ml', prices: { M: 400, L: 660 }, inStock: true, bestseller: true, spicy: false, isNew: false, image: '' },
+          { id: 'cb-3', catId: 'classic-burgers', name: 'Western Cheese Burger', desc: '%100 Dana Eti, Marul, Domates, Turşu, Burger Peynirleri, Special Pastırma, Karamelize Soğan', pricingType: 'ml', prices: { M: 465, L: 700 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'cb-4', catId: 'classic-burgers', name: 'Mushroom Swiss Burger', desc: '%100 Dana Eti, Sote Mantar, Karamelize Soğan, Domates', pricingType: 'ml', prices: { M: 440, L: 670 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'cb-5', catId: 'classic-burgers', name: 'Texx Burger', desc: '%100 Dana Eti, Hindi Füme, Karamelize Soğan, Rus Salatası, Burger Peyniri', pricingType: 'ml', prices: { M: 450, L: 660 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'cb-6', catId: 'classic-burgers', name: 'BBQ Burger', desc: '%100 Dana Eti, Salamura Mantar, Relish Sos, Karamelize Soğan', pricingType: 'ml', prices: { M: 430, L: 660 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+
+          // 3. Menüler
+          { id: 'mn-1', catId: 'menuler', name: 'Kids Menü', desc: 'Et/Ekmek veya Tavuk, Baharatlı Patates, Ayran, Oyuncak', pricingType: 'ettavuk', prices: { Et: 335, Tavuk: 300 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'mn-2', catId: 'menuler', name: 'Eko Menü', desc: '1 adet 120 gr Burger, Baharatlı Patates, İçecek', pricingType: 'ettavuk', prices: { Et: 420, Tavuk: 330 }, inStock: true, bestseller: true, spicy: false, isNew: false, image: '' },
+          { id: 'mn-3', catId: 'menuler', name: "2'li Öğrenci Menü", desc: '2 adet 120 gr Burger, Baharatlı Patates, 1 lt İçecek', pricingType: 'ettavuk', prices: { Et: 900, Tavuk: 700 }, inStock: true, bestseller: true, spicy: false, isNew: false, image: '' },
+          { id: 'mn-4', catId: 'menuler', name: "2'li Mix Menü", desc: '1 Hamburger, 1 Chicken Burger, Baharatlı Patates, İçecek', pricingType: 'single', prices: { Tek: 800 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'mn-5', catId: 'menuler', name: "Muhteşem 3'lü", desc: '3 adet 120 gr Hamburger, Baharatlı Patates ve İçecek', pricingType: 'ettavuk', prices: { Et: 1350, Tavuk: 975 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+
+          // 4. Crazy Fried Chicken Burgers
+          { id: 'cc-1', catId: 'crazy-chicken', name: 'Crazy Chicken Classic Burger', desc: 'Özel Soslu Çıtır Tavuk, Akdeniz Yeşillikleri, Domates, Turşu', pricingType: 'ml', prices: { M: 350, L: 430 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'cc-2', catId: 'crazy-chicken', name: 'Crazy Chicken Cheese Burger', desc: 'Özel Soslu Çıtır Tavuk, Akdeniz Yeşillikleri, Domates, Turşu, Cheddar', pricingType: 'ml', prices: { M: 370, L: 450 }, inStock: true, bestseller: true, spicy: false, isNew: false, image: '' },
+          { id: 'cc-3', catId: 'crazy-chicken', name: 'Crazy Chicken BBQ Burger', desc: 'Karamelize Soğan, Mantar, Turşu, Domates', pricingType: 'ml', prices: { M: 390, L: 480 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'cc-4', catId: 'crazy-chicken', name: 'Crazy Chicken The Burn Burger', desc: 'Marul, Karamelize Soğan, Fırınlanmış Turşu, Acı Sos, Çift Kat Peynir', pricingType: 'ml', prices: { M: 380, L: 480 }, inStock: true, bestseller: false, spicy: true, isNew: false, image: '' },
+          { id: 'cc-5', catId: 'crazy-chicken', name: 'Crazy Coleslaw Burger', desc: 'Özel Soslu Çıtır Tavuk, Coleslaw Salatası ve Cheddar Peyniri', pricingType: 'single', prices: { Tek: 350 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'cc-6', catId: 'crazy-chicken', name: 'Crazy Fresh Burger', desc: 'Özel Soslu Çıtır Tavuk, İnce Dilimlenmiş Marul, Domates, Mor Soğan, Nane', pricingType: 'single', prices: { Tek: 350 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+
+          // 5. SO BIG Wraps
+          { id: 'wr-1', catId: 'wraps', name: 'Crispy Chicken Wrap', desc: 'Çıtır tavuk, marul, domates dilimi, soğan, cheddar, Sezar özel sos', pricingType: 'single', prices: { Tek: 350 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'wr-2', catId: 'wraps', name: 'Çıtır Soğanlı BBQ Wrap', desc: 'Çıtır tavuk, BBQ sos, çıtır soğan, turşu, özel sarımsaklı sos ile', pricingType: 'single', prices: { Tek: 375 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'wr-3', catId: 'wraps', name: 'C4 Hot Wrap', desc: 'Acılı çıtır tavuk, karamelize soğan, cheddar ve acı sos ile', pricingType: 'single', prices: { Tek: 375 }, inStock: true, bestseller: false, spicy: true, isNew: false, image: '' },
+          { id: 'wr-4', catId: 'wraps', name: 'Russian Wrap', desc: 'Çıtır tavuk, Rus salatası, mısır, turşu, marul, domates', pricingType: 'single', prices: { Tek: 350 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+
+          // 6. %100 Dana Hot Dog
+          { id: 'hd-1', catId: 'hot-dog', name: 'Hot Dog Menü', desc: 'Baharatlı patates ve içecek ile', pricingType: 'single', prices: { Tek: 350 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'hd-2', catId: 'hot-dog', name: 'Classic Hot Dog', desc: 'Özel relish sos, ketçap, mayonez', pricingType: 'single', prices: { Tek: 300 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'hd-3', catId: 'hot-dog', name: 'SO BIG Hot Dog', desc: 'Dilimlenmiş hindi füme, turşu, hardal sos, çıtır patates', pricingType: 'single', prices: { Tek: 375 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+
+          // 7. Başlangıçlar
+          { id: 'bs-1', catId: 'baslangiclar', name: 'Parmak Cips', desc: 'Çıtır baharatlı patates kızartması', pricingType: 'tamyarim', prices: { Tam: 150, Yarım: 90 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bs-2', catId: 'baslangiclar', name: 'Parmesanlı Cips', desc: 'Parmesan peyniri ile', pricingType: 'tamyarim', prices: { Tam: 200, Yarım: 100 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bs-3', catId: 'baslangiclar', name: 'Soğan Halkası', desc: '10 Adet çıtır soğan halkası', pricingType: 'tamyarim', prices: { Tam: 175, Yarım: 100 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bs-4', catId: 'baslangiclar', name: 'Mozarella Sticks', desc: '7 Sticks erimiş mozarella', pricingType: 'tamyarim', prices: { Tam: 250, Yarım: 130 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bs-5', catId: 'baslangiclar', name: 'Piliç Nugget', desc: '10 Adet çıtır piliç nugget', pricingType: 'single', prices: { Tek: 300 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bs-6', catId: 'baslangiclar', name: 'Combo Turco', desc: '3 Sticks, Soğan Halkası, Nugget, Mozarella', pricingType: 'single', prices: { Tek: 300 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bs-7', catId: 'baslangiclar', name: 'Çıtır Tavuk', desc: 'Özel soslu çıtır tavuk parçaları', pricingType: 'tamyarim', prices: { Tam: 250, Yarım: 150 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bs-8', catId: 'baslangiclar', name: "6'lı Crazy Tenders", desc: 'Baharatlı patates ile ikram edilir', pricingType: 'single', prices: { Tek: 300 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bs-9', catId: 'baslangiclar', name: "10'lu Crazy Tenders", desc: 'Baharatlı patates ile ikram edilir', pricingType: 'single', prices: { Tek: 350 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'bs-10', catId: 'baslangiclar', name: 'Crazy Combo Mix', desc: '6 Çıtır Tavuk, 3 Soğan Halkası, 3 Nugget, baharatlı patates ile', pricingType: 'single', prices: { Tek: 450 }, inStock: true, bestseller: true, spicy: false, isNew: false, image: '' },
+          { id: 'bs-11', catId: 'baslangiclar', name: 'Sweet & Spicy Chicken', desc: '10 parça, özel acılı tatlı sos ile', pricingType: 'single', prices: { Tek: 400 }, inStock: true, bestseller: false, spicy: true, isNew: false, image: '' },
+
+          // 8. İçecekler
+          { id: 'ic-1', catId: 'icecekler', name: 'Lemonade', desc: 'Taze ev yapımı limonata', pricingType: 'single', prices: { Tek: 125 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'ic-2', catId: 'icecekler', name: 'Coca Cola 330 ml', desc: 'Soğuk kutu içecek', pricingType: 'single', prices: { Tek: 75 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'ic-3', catId: 'icecekler', name: 'Fanta 330 ml', desc: 'Soğuk kutu içecek', pricingType: 'single', prices: { Tek: 75 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'ic-4', catId: 'icecekler', name: 'Sprite 330 ml', desc: 'Soğuk kutu içecek', pricingType: 'single', prices: { Tek: 75 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'ic-5', catId: 'icecekler', name: 'Ice Tea 330 ml', desc: 'Soğuk çay', pricingType: 'single', prices: { Tek: 75 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'ic-6', catId: 'icecekler', name: 'Ayran 330 ml', desc: 'Taze soğuk ayran', pricingType: 'single', prices: { Tek: 75 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'ic-7', catId: 'icecekler', name: 'Soda', desc: 'Doğal maden suyu', pricingType: 'single', prices: { Tek: 50 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'ic-8', catId: 'icecekler', name: 'Su', desc: 'Doğal kaynak suyu', pricingType: 'single', prices: { Tek: 35 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'ic-9', catId: 'icecekler', name: 'Coca Cola 1 Lt', desc: 'Paylaşım boyu', pricingType: 'single', prices: { Tek: 125 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'ic-10', catId: 'icecekler', name: 'Çay', desc: 'Taze demlenmiş çay', pricingType: 'single', prices: { Tek: 25 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' },
+          { id: 'ic-11', catId: 'icecekler', name: 'Türk Kahvesi', desc: 'Bol köpüklü geleneksel Türk kahvesi', pricingType: 'single', prices: { Tek: 100 }, inStock: true, bestseller: false, spicy: false, isNew: false, image: '' }
+        ]
+      };
+    }
+
+    /* =========================================================================
+       3. STATE & FIREBASE FIRESTORE REAL-TIME PERSISTENCE
+       ========================================================================= */
+    let appData = getDefaultData();
+    let currentMode = 'site'; // 'site' | 'qr' | 'admin'
+    let isAdminUnlocked = false;
+    let activeBranchId = 'adana-ceyhan';
+    let activeTable = 'S2';
+    let qrMobileFrame = false;
+
+    // Filter states
+    let siteCategory = 'all';
+    let siteSearch = '';
+    let qrCategory = 'all';
+    let qrQuickFilter = 'all';
+    let qrSearch = '';
+
+    // Variant & Cart state
+    const selectedVariants = {}; // itemId -> variantKey (e.g., 'M', 'Et', 'Tek')
+    const cart = {}; // "itemId__variantKey" -> { itemId, name, variantKey, price, qty }
+    let previousItemsSnapshot = null; // For Bulk Price Undo
+
+    // Firebase references
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let storeDocRef = null;
+
+    async function initFirebase() {
+      const statusEl = document.getElementById('sync-status-text');
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          if (statusEl) statusEl.textContent = 'Oturum İçi Kayıt';
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'sobig-ceyhan-app';
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Auth before queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        // RULE 1: Strict public data path
+        storeDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'sobig_ceyhan_store', 'main');
+
+        onSnapshot(storeDocRef, (snap) => {
+          if (snap.exists()) {
+            const remote = snap.data();
+            if (remote && remote.payload) {
+              try {
+                const parsed = JSON.parse(remote.payload);
+                if (parsed.categories && parsed.items && parsed.settings) {
+                  appData = parsed;
+                  renderAllViews();
+                }
+              } catch (e) { console.error('Parse error:', e); }
+            }
+          } else {
+            persistData(false);
+          }
+          if (statusEl) statusEl.textContent = 'Bulut Senkronize';
+        }, (err) => {
+          console.error('Firestore listener error:', err);
+          if (statusEl) statusEl.textContent = 'Oturum İçi Kayıt';
+        });
+      } catch (err) {
+        console.error('Firebase init skipped:', err);
+        if (statusEl) statusEl.textContent = 'Oturum İçi Kayıt';
+      }
+    }
+
+    async function persistData(showNotification = true) {
+      if (storeDocRef && currentUser) {
+        try {
+          await setDoc(storeDocRef, {
+            payload: JSON.stringify(appData),
+            updatedAt: Date.now()
+          });
+        } catch (err) {
+          console.error('Firestore save error:', err);
+        }
+      }
+      if (showNotification) showToast('Değişiklikler anında kaydedildi!');
+    }
+
+    /* =========================================================================
+       4. MODE SWITCHING & URL PARAMS
+       ========================================================================= */
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById('view-site').classList.toggle('hidden', mode !== 'site');
+      document.getElementById('view-qr').classList.toggle('hidden', mode !== 'qr');
+      document.getElementById('view-admin').classList.toggle('hidden', mode !== 'admin');
+
+      // Hide floating tray bar in admin mode
+      updateTrayUI();
+
+      // Update QR Studio preview if entering admin
+      if (mode === 'admin') {
+        renderAdminAll();
+      } else if (mode === 'qr') {
+        renderQrMode();
+      } else {
+        renderSiteMode();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function requestAdminMode() {
+      if (isAdminUnlocked) {
+        switchMode('admin');
+      } else {
+        document.getElementById('pin-input').value = '';
+        document.getElementById('pin-error').classList.add('hidden');
+        document.getElementById('pin-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('pin-input').focus(), 100);
+      }
+    }
+
+    function closePinModal() {
+      document.getElementById('pin-modal').classList.add('hidden');
+    }
+
+    function verifyPin() {
+      const entered = document.getElementById('pin-input').value.trim();
+      if (entered === appData.settings.adminPin) {
+        isAdminUnlocked = true;
+        closePinModal();
+        switchMode('admin');
+        showToast('Yönetim Paneline hoş geldiniz!');
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+      }
+    }
+
+    function quickDemoAdminLogin() {
+      isAdminUnlocked = true;
+      closePinModal();
+      switchMode('admin');
+      showToast('Demo girişi başarılı!');
+    }
+
+    function lockAdmin() {
+      isAdminUnlocked = false;
+      switchMode('site');
+      showToast('Yönetim Paneli kilitlendi.');
+    }
+
+    function toggleQrMobileFrame() {
+      qrMobileFrame = !qrMobileFrame;
+      const shell = document.getElementById('qr-app-shell');
+      const inner = document.getElementById('qr-app-inner');
+      const label = document.getElementById('qr-frame-toggle-label');
+      if (qrMobileFrame) {
+        shell.classList.add('bg-slate-200', 'py-8', 'flex', 'justify-center');
+        inner.classList.remove('max-w-2xl', 'min-h-screen');
+        inner.classList.add('max-w-[400px]', 'rounded-[2.5rem]', 'border-[8px]', 'border-deepNavy', 'shadow-2xl', 'overflow-hidden', 'h-[780px]', 'overflow-y-auto');
+        label.textContent = 'Tam Ekran';
+      } else {
+        shell.classList.remove('bg-slate-200', 'py-8', 'flex', 'justify-center');
+        inner.classList.add('max-w-2xl', 'min-h-screen');
+        inner.classList.remove('max-w-[400px]', 'rounded-[2.5rem]', 'border-[8px]', 'border-deepNavy', 'shadow-2xl', 'overflow-hidden', 'h-[780px]', 'overflow-y-auto');
+        label.textContent = 'Mobil Önizleme';
+      }
+    }
+
+    /* =========================================================================
+       5. SITE MODE RENDERING (SETTINGS, MENU, 13 BRANCHES, PROMO REEL)
+       ========================================================================= */
+    function applySiteSettings() {
+      const s = appData.settings;
+      document.getElementById('topbar-branch-name').textContent = s.branchName;
+      document.getElementById('topbar-address').textContent = s.address.split(',')[0];
+      document.getElementById('topbar-hours').innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-fieryOrange"></i> ${s.hoursWeekday}`;
+      document.getElementById('topbar-phone').textContent = s.phone;
+      document.getElementById('topbar-phone-link').href = `tel:${s.phone.replace(/\s+/g, '')}`;
+      document.getElementById('topbar-ig').textContent = s.instagram;
+      document.getElementById('topbar-ig-link').href = `https://www.instagram.com/${s.instagram.replace('@', '')}/`;
+
+      const annBar = document.getElementById('site-announcement-bar');
+      annBar.classList.toggle('hidden', !s.announcementActive);
+      document.getElementById('site-announcement-text').textContent = s.announcement;
+
+      const parts = s.heroTitle.split('.');
+      if (parts.length >= 2) {
+        document.getElementById('hero-headline').innerHTML = `${parts[0]}.<br /><span class="text-fieryOrange">${parts.slice(1).join('.')}</span>`;
+      } else {
+        document.getElementById('hero-headline').textContent = s.heroTitle;
+      }
+
+      document.getElementById('footer-ig-text').textContent = s.instagram;
+      document.getElementById('footer-ig-link').href = `https://www.instagram.com/${s.instagram.replace('@', '')}/`;
+      document.getElementById('footer-hours-weekday').textContent = s.hoursWeekday;
+      document.getElementById('footer-hours-sunday').textContent = s.hoursSunday;
+      document.getElementById('footer-phone-text').textContent = s.phone;
+      document.getElementById('footer-phone-link').href = `tel:${s.phone.replace(/\s+/g, '')}`;
+    }
+
+    function getVariantKeys(item) {
+      return Object.keys(item.prices);
+    }
+
+    function getSelectedVariantKey(item) {
+      const keys = getVariantKeys(item);
+      if (!selectedVariants[item.id] || !keys.includes(selectedVariants[item.id])) {
+        selectedVariants[item.id] = keys[0];
+      }
+      return selectedVariants[item.id];
+    }
+
+    function renderSiteMode() {
+      applySiteSettings();
+      renderSiteCategories();
+      renderSiteMenu();
+      renderBranchesGrid();
+      renderBranchDetail();
+      lucide.createIcons();
+    }
+
+    function renderSiteCategories() {
+      const el = document.getElementById('site-category-pills');
+      const activeCats = appData.categories.filter(c => c.active);
+      let html = `<button onclick="setSiteCategory('all')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wide border transition-all ${siteCategory === 'all' ? 'bg-deepNavy text-white border-deepNavy' : 'bg-warmCream text-deepNavy border-softBorder hover:border-fieryOrange'}">Tümü</button>`;
+      html += activeCats.map(c => `
+        <button onclick="setSiteCategory('${c.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wide border transition-all ${siteCategory === c.id ? 'bg-fieryOrange text-white border-fieryOrange shadow-sm' : 'bg-warmCream text-deepNavy border-softBorder hover:border-fieryOrange'}">${c.name}</button>
+      `).join('');
+      el.innerHTML = html;
+    }
+
+    function renderSiteMenu() {
+      const container = document.getElementById('site-menu-container');
+      const q = siteSearch.trim().toLocaleLowerCase('tr-TR');
+      const activeCats = appData.categories.filter(c => c.active && (siteCategory === 'all' || c.id === siteCategory));
+
+      let html = '';
+      activeCats.forEach(cat => {
+        const items = appData.items.filter(it => it.catId === cat.id && (
+          !q || it.name.toLocaleLowerCase('tr-TR').includes(q) || it.desc.toLocaleLowerCase('tr-TR').includes(q)
+        ));
+        if (items.length === 0) return;
+
+        html += `
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <h3 class="font-display font-bold text-3xl uppercase text-deepNavy">${cat.name}</h3>
+              <div class="flex-1 h-px bg-softBorder"></div>
+              <span class="text-xs font-bold text-slate-400">${items.length} Ürün</span>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${items.map(item => buildMenuCardHtml(item, false)).join('')}
+            </div>
+          </div>`;
+      });
+
+      container.innerHTML = html || `<div class="text-center py-12 text-slate-500 font-bold">Aramanıza uygun ürün bulunamadı.</div>`;
+      lucide.createIcons();
+    }
+
+    function buildMenuCardHtml(item, compact) {
+      const vKey = getSelectedVariantKey(item);
+      const price = item.prices[vKey];
+      const keys = getVariantKeys(item);
+      const cartKey = `${item.id}__${vKey}`;
+      const qty = cart[cartKey] ? cart[cartKey].qty : 0;
+
+      const badges = [];
+      if (!item.inStock) badges.push(`<span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-600 text-[10px] font-extrabold uppercase">Tükendi</span>`);
+      if (item.bestseller) badges.push(`<span class="px-2 py-0.5 rounded-md bg-fieryOrange text-white text-[10px] font-extrabold uppercase">🔥 Çok Satan</span>`);
+      if (item.spicy) badges.push(`<span class="px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-extrabold uppercase">🌶️ Acılı</span>`);
+      if (item.isNew) badges.push(`<span class="px-2 py-0.5 rounded-md bg-cheddarGold text-deepNavy text-[10px] font-extrabold uppercase">✨ Yeni</span>`);
+
+      const variantBtns = keys.length > 1 ? `
+        <div class="flex flex-wrap gap-1.5 mt-2.5">
+          ${keys.map(k => `
+            <button onclick="selectVariant('${item.id}', '${k}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition-all ${k === vKey ? 'bg-deepNavy text-white border-deepNavy' : 'bg-warmCream text-deepNavy border-softBorder hover:border-fieryOrange'}">
+              ${k}: ${item.prices[k]}₺
+            </button>
+          `).join('')}
+        </div>` : '';
+
+      let actionBtn = '';
+      if (!item.inStock) {
+        actionBtn = `<button disabled class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-400 text-xs font-extrabold uppercase cursor-not-allowed">Tükendi</button>`;
+      } else if (qty === 0) {
+        actionBtn = `<button onclick="addToCart('${item.id}')" class="px-3.5 py-2 rounded-xl bg-fieryOrange hover:bg-fieryHover text-white text-xs font-extrabold uppercase flex items-center gap-1 shadow-sm transition-all active:scale-95"><i data-lucide="plus" class="w-3.5 h-3.5"></i> ${compact ? 'Ekle' : 'Tepsiye Ekle'}</button>`;
+      } else {
+        actionBtn = `
+          <div class="flex items-center gap-1 bg-deepNavy text-white rounded-xl p-1">
+            <button onclick="updateCartQty('${cartKey}', -1)" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-fieryOrange font-black">-</button>
+            <span class="w-6 text-center font-display font-bold text-base">${qty}</span>
+            <button onclick="updateCartQty('${cartKey}', 1)" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-fieryOrange font-black">+</button>
+          </div>`;
+      }
+
+      return `
+        <article class="bg-white rounded-2xl ${compact ? 'p-3.5' : 'p-5'} border ${!item.inStock ? 'border-slate-200 opacity-70' : 'border-softBorder hover:border-fieryOrange'} shadow-sm flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="font-display font-bold ${compact ? 'text-xl' : 'text-2xl'} uppercase text-deepNavy leading-tight">${item.name}</h4>
+                ${badges.length ? `<div class="flex flex-wrap gap-1 mt-1.5">${badges.join('')}</div>` : ''}
+              </div>
+              <span class="font-display font-bold ${compact ? 'text-xl' : 'text-2xl'} text-fieryOrange shrink-0">${price}₺</span>
+            </div>
+            ${item.desc ? `<p class="text-xs text-slate-600 mt-2 leading-relaxed">${item.desc}</p>` : ''}
+            ${variantBtns}
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-dashed border-softBorder flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-400 uppercase">${keys.length > 1 ? `Seçili: ${vKey}` : 'Standart'}</span>
+            ${actionBtn}
+          </div>
+        </article>`;
+    }
+
+    function renderBranchesGrid() {
+      const grid = document.getElementById('branches-grid');
+      grid.innerHTML = BRANCHES.map(b => {
+        const isSelected = b.id === activeBranchId;
+        const borderCls = isSelected
+          ? 'border-2 border-deepNavy bg-warmCream shadow-diner-sm'
+          : b.active
+            ? 'border border-softBorder bg-white hover:border-fieryOrange cursor-pointer'
+            : 'border border-slate-100 bg-slate-50/70 opacity-75';
+
+        return `
+          <div onclick="${b.active ? `selectBranch('${b.id}')` : ''}" class="rounded-2xl p-4 transition-all flex items-start gap-3 ${borderCls}">
+            <div class="relative w-9 h-9 rounded-full ${b.active ? 'bg-fieryOrange/15' : 'bg-slate-200'} flex items-center justify-center shrink-0 mt-0.5">
+              <span class="w-2.5 h-2.5 rounded-full ${b.active ? 'bg-fieryOrange' : 'bg-slate-400'} ${isSelected ? 'pulse-ring' : ''}"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <h3 class="font-bold text-sm text-deepNavy truncate">${b.name}</h3>
+                ${isSelected ? `<span class="px-1.5 py-0.5 rounded bg-deepNavy text-white text-[9px] font-extrabold uppercase shrink-0">Aktif Şube</span>` : ''}
+              </div>
+              <p class="text-xs ${b.active ? 'text-slate-500' : 'text-fieryOrange font-bold'} truncate mt-0.5">${b.address}</p>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderBranchDetail() {
+      const b = BRANCHES.find(x => x.id === activeBranchId) || BRANCHES[5];
+      const panel = document.getElementById('branch-detail-panel');
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.mapQuery || b.address)}`;
+      panel.innerHTML = `
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-fieryOrange text-white text-[10px] font-extrabold uppercase tracking-wider">SEÇİLİ AKTİF ŞUBE</div>
+          <h3 class="font-display font-bold text-3xl uppercase text-deepNavy">${b.name}</h3>
+          <p class="text-sm text-charcoal/80 font-medium">${b.address}</p>
+          <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-bold text-deepNavy">
+            <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4 text-fieryOrange"></i> ${b.hours}</span>
+            <span class="inline-flex items-center gap-1"><i data-lucide="phone" class="w-4 h-4 text-fieryOrange"></i> ${b.phone}</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a href="${mapsUrl}" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-deepNavy hover:bg-fieryOrange text-white text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2 transition-colors">
+            <i data-lucide="map-pin" class="w-4 h-4"></i> Yol Tarifi Al
+          </a>
+          <a href="tel:${b.phone.replace(/\s+/g, '')}" class="px-5 py-3 rounded-xl bg-white border-2 border-deepNavy text-deepNavy hover:border-fieryOrange text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2 transition-colors">
+            <i data-lucide="phone-call" class="w-4 h-4 text-fieryOrange"></i> Hemen Ara
+          </a>
+        </div>`;
+      lucide.createIcons();
+    }
+
+    // Promo Video Local Upload & Simulated Reel
+    let reelInterval = null;
+    const reelSlides = [
+      { badge: 'ADANA CEYHAN TANITIM', title: 'ATEŞTEN GELEN LEZZET', sub: '%100 Dana Eti, Yüksek Ateşte Mühürlü!' },
+      { badge: '8 SAAT FIRINLANMIŞ', title: 'EFSANE TİFTİK BURGER', sub: 'Çift Kat Erimiş Cheddar & Özel Soslar' },
+      { badge: 'MURAT GÖĞEBAKAN KARŞISI', title: 'SO BIG BURGER CEYHAN', sub: 'Büyük Düşün. Büyük Ye. @sobigburgerceyhan' }
+    ];
+    let reelIdx = 0;
+
+    function toggleSimulatedReel() {
+      const icon = document.getElementById('reel-play-icon');
+      if (reelInterval) {
+        clearInterval(reelInterval);
+        reelInterval = null;
+        icon.setAttribute('data-lucide', 'play');
+      } else {
+        icon.setAttribute('data-lucide', 'pause');
+        reelInterval = setInterval(() => {
+          reelIdx = (reelIdx + 1) % reelSlides.length;
+          const s = reelSlides[reelIdx];
+          document.getElementById('reel-caption-badge').textContent = s.badge;
+          document.getElementById('reel-caption-title').textContent = s.title;
+          document.getElementById('reel-caption-sub').textContent = s.sub;
+        }, 2500);
+      }
+      lucide.createIcons();
+    }
+
+    function handleLocalVideoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const video = document.getElementById('promo-video-player');
+      video.src = url;
+      video.classList.remove('hidden');
+      document.getElementById('reel-placeholder').classList.add('hidden');
+      video.play();
+      showToast('Tanıtım videonuz önizlemeye yüklendi!');
+    }
+
+    /* =========================================================================
+       6. QR MODE RENDERING (DEDICATED MOBILE APP)
+       ========================================================================= */
+    function renderQrMode() {
+      document.getElementById('qr-active-table-label').textContent = activeTable.startsWith('Masa') ? activeTable : `Masa ${activeTable}`;
+      const activeCats = appData.categories.filter(c => c.active);
+
+      // Category chips with live counts
+      const chipsEl = document.getElementById('qr-category-chips');
+      let chipsHtml = `<button onclick="setQrCategory('all')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all ${qrCategory === 'all' ? 'bg-fieryOrange text-white border-fieryOrange' : 'bg-warmCream text-deepNavy border-softBorder'}">Tümü (${appData.items.length})</button>`;
+      chipsHtml += activeCats.map(c => {
+        const count = appData.items.filter(i => i.catId === c.id).length;
+        return `<button onclick="setQrCategory('${c.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all ${qrCategory === c.id ? 'bg-fieryOrange text-white border-fieryOrange' : 'bg-warmCream text-deepNavy border-softBorder'}">${c.name} <span class="opacity-70">(${count})</span></button>`;
+      }).join('');
+      chipsEl.innerHTML = chipsHtml;
+
+      // Menu List
+      const listEl = document.getElementById('qr-menu-list');
+      const q = qrSearch.trim().toLocaleLowerCase('tr-TR');
+      let html = '';
+
+      activeCats.forEach(cat => {
+        if (qrCategory !== 'all' && qrCategory !== cat.id) return;
+        const items = appData.items.filter(it => {
+          if (it.catId !== cat.id) return false;
+          if (qrQuickFilter === 'bestseller' && !it.bestseller) return false;
+          if (qrQuickFilter === 'spicy' && !it.spicy) return false;
+          if (qrQuickFilter === 'menuler' && it.catId !== 'menuler') return false;
+          if (q && !it.name.toLocaleLowerCase('tr-TR').includes(q) && !it.desc.toLocaleLowerCase('tr-TR').includes(q)) return false;
+          return true;
+        });
+        if (items.length === 0) return;
+
+        html += `
+          <section>
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="font-display font-bold text-2xl uppercase text-deepNavy">${cat.name}</h2>
+              <span class="text-[11px] font-bold text-slate-400">${items.length} ürün</span>
+            </div>
+            <div class="space-y-3">
+              ${items.map(it => buildMenuCardHtml(it, true)).join('')}
+            </div>
+          </section>`;
+      });
+
+      listEl.innerHTML = html || `<div class="text-center py-12 text-slate-500 font-bold text-sm">Bu filtrede ürün bulunamadı.</div>`;
+      lucide.createIcons();
+    }
+
+    /* =========================================================================
+       7. CART (TEPSİM), WAITER VIEW & WHATSAPP ORDER
+       ========================================================================= */
+    function addToCart(itemId) {
+      const item = appData.items.find(i => i.id === itemId);
+      if (!item || !item.inStock) return;
+      const vKey = getSelectedVariantKey(item);
+      const price = item.prices[vKey];
+      const key = `${item.id}__${vKey}`;
+      if (cart[key]) cart[key].qty += 1;
+      else cart[key] = { itemId: item.id, name: item.name, variantKey: vKey, price, qty: 1 };
+      updateTrayUI();
+      if (currentMode === 'qr') renderQrMode();
+      else renderSiteMenu();
+      showToast(`${item.name} tepsiye eklendi!`);
+    }
+
+    function updateCartQty(key, delta) {
+      if (!cart[key]) return;
+      cart[key].qty += delta;
+      if (cart[key].qty <= 0) delete cart[key];
+      updateTrayUI();
+      if (currentMode === 'qr') renderQrMode();
+      else renderSiteMenu();
+    }
+
+    function getCartTotals() {
+      const entries = Object.entries(cart);
+      let count = 0, total = 0;
+      entries.forEach(([, it]) => { count += it.qty; total += it.qty * it.price; });
+      return { entries, count, total };
+    }
+
+    function updateTrayUI() {
+      const { entries, count, total } = getCartTotals();
+      document.querySelectorAll('.site-tray-count').forEach(el => el.textContent = count);
+      document.getElementById('floating-tray-count').textContent = count;
+      document.getElementById('floating-tray-total').textContent = `${total}₺`;
+      document.getElementById('tray-total-price').textContent = `${total}₺`;
+
+      const bar = document.getElementById('floating-tray-bar');
+      if (count > 0 && currentMode !== 'admin') bar.classList.remove('translate-y-28');
+      else bar.classList.add('translate-y-28');
+
+      const list = document.getElementById('tray-items-list');
+      if (entries.length === 0) {
+        list.innerHTML = `<div class="text-center py-12 text-slate-500 text-sm font-bold">Tepsiniz şu an boş. Menüden ürün ekleyin.</div>`;
+        return;
+      }
+      list.innerHTML = entries.map(([key, it]) => `
+        <div class="bg-white rounded-2xl p-3.5 border border-softBorder flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-display font-bold text-lg uppercase text-deepNavy truncate">${it.name}</div>
+            <div class="text-xs font-bold text-slate-500">${it.variantKey !== 'Tek' ? `${it.variantKey} • ` : ''}${it.price}₺</div>
+          </div>
+          <div class="flex items-center gap-1 bg-warmCream border border-softBorder rounded-xl p-1 shrink-0">
+            <button onclick="updateCartQty('${key}', -1)" class="w-7 h-7 rounded-lg hover:bg-fieryOrange hover:text-white font-black">-</button>
+            <span class="w-6 text-center font-display font-bold">${it.qty}</span>
+            <button onclick="updateCartQty('${key}', 1)" class="w-7 h-7 rounded-lg hover:bg-fieryOrange hover:text-white font-black">+</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function openTray() {
+      document.getElementById('tray-table-input').value = activeTable;
+      updateTrayUI();
+      document.getElementById('tray-modal').classList.remove('hidden');
+    }
+    function closeTray() { document.getElementById('tray-modal').classList.add('hidden'); }
+
+    function openWaiterView() {
+      const { entries, total } = getCartTotals();
+      if (entries.length === 0) { showToast('Önce tepsiye ürün ekleyin.'); return; }
+      const tbl = document.getElementById('tray-table-input').value.trim().toUpperCase() || activeTable;
+      const note = document.getElementById('tray-note-input').value.trim();
+      document.getElementById('waiter-table-title').textContent = tbl.startsWith('MASA') ? tbl : `MASA ${tbl}`;
+      document.getElementById('waiter-total').textContent = `${total}₺`;
+
+      let html = entries.map(([, it]) => `
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-white/10 border border-white/15">
+          <div class="flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-fieryOrange text-white font-display font-bold text-3xl flex items-center justify-center shrink-0">${it.qty}x</span>
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl uppercase leading-none">${it.name}</div>
+              ${it.variantKey !== 'Tek' ? `<div class="text-sm font-bold text-cheddarGold mt-1">Seçim: ${it.variantKey}</div>` : ''}
+            </div>
+          </div>
+          <div class="font-display font-bold text-2xl sm:text-3xl">${it.qty * it.price}₺</div>
+        </div>`).join('');
+      if (note) html += `<div class="p-4 rounded-2xl bg-cheddarGold/20 border-2 border-cheddarGold"><div class="text-xs font-extrabold text-cheddarGold uppercase">Müşteri Notu:</div><div class="text-lg font-bold mt-1">${note}</div></div>`;
+      document.getElementById('waiter-items-container').innerHTML = html;
+      document.getElementById('waiter-modal').classList.remove('hidden');
+    }
+    function closeWaiterView() { document.getElementById('waiter-modal').classList.add('hidden'); }
+
+    function buildOrderSummaryText() {
+      const { entries, total } = getCartTotals();
+      if (entries.length === 0) return '';
+      const tbl = document.getElementById('tray-table-input').value.trim().toUpperCase();
+      const note = document.getElementById('tray-note-input').value.trim();
+      const lines = ['🍔 *SO BIG BURGER — ADANA CEYHAN SİPARİŞ*'];
+      if (tbl) lines.push(`📍 Masa: ${tbl}`);
+      lines.push('-------------------------');
+      entries.forEach(([, it]) => lines.push(`• ${it.qty}x ${it.name}${it.variantKey !== 'Tek' ? ` (${it.variantKey})` : ''} — ${it.qty * it.price}₺`));
+      lines.push('-------------------------');
+      if (note) lines.push(`📝 Not: ${note}`);
+      lines.push(`💰 *TOPLAM: ${total}₺*`);
+      return lines.join('\n');
+    }
+
+    function copyOrderText() {
+      const text = buildOrderSummaryText();
+      if (!text) { showToast('Tepsiniz boş!'); return; }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Sipariş panoya kopyalandı!'); }
+      catch (e) { showToast('Kopyalama başarısız.'); }
+      document.body.removeChild(ta);
+    }
+
+    function sendWhatsAppOrder() {
+      const text = buildOrderSummaryText();
+      if (!text) { showToast('Tepsiniz boş!'); return; }
+      const wa = (appData.settings.whatsapp || '').replace(/\D/g, '');
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    /* =========================================================================
+       8. ADMIN PANEL LOGIC (PRODUCTS, INLINE PRICE, BULK UPDATE, CATEGORIES, QR STUDIO, SETTINGS)
+       ========================================================================= */
+    function setAdminTab(tabName) {
+      ['products', 'categories', 'qr-studio', 'settings'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        const active = btn.dataset.adminTab === tabName;
+        btn.className = active
+          ? 'admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-extrabold border-b-2 border-fieryOrange text-fieryOrange flex items-center gap-2 shrink-0'
+          : 'admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-deepNavy flex items-center gap-2 shrink-0';
+      });
+      if (tabName === 'qr-studio') updateStudioQr();
+      if (tabName === 'settings') populateSettingsForm();
+      lucide.createIcons();
+    }
+
+    function renderAdminAll() {
+      updateAdminKpis();
+      populateAdminCategoryDropdowns();
+      renderAdminProducts();
+      renderAdminCategories();
+      populateSettingsForm();
+      if (!document.getElementById('studio-base-url').value) {
+        document.getElementById('studio-base-url').value = window.location.href.split('?')[0];
+      }
+      updateStudioQr();
+    }
+
+    function updateAdminKpis() {
+      const total = appData.items.length;
+      const active = appData.items.filter(i => i.inStock).length;
+      document.getElementById('kpi-total-items').textContent = total;
+      document.getElementById('kpi-active-items').textContent = active;
+      document.getElementById('kpi-out-items').textContent = total - active;
+      document.getElementById('kpi-total-cats').textContent = appData.categories.length;
+    }
+
+    function populateAdminCategoryDropdowns() {
+      const bulkSel = document.getElementById('bulk-target-cat');
+      const filterSel = document.getElementById('admin-cat-filter');
+      const prevFilter = filterSel.value || 'all';
+
+      const opts = `<option value="all">Tüm Kategoriler</option>` + appData.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      bulkSel.innerHTML = opts;
+      filterSel.innerHTML = opts;
+      filterSel.value = prevFilter;
+    }
+
+    function renderAdminProducts() {
+      const container = document.getElementById('admin-products-list');
+      const q = (document.getElementById('admin-search').value || '').trim().toLocaleLowerCase('tr-TR');
+      const catFilter = document.getElementById('admin-cat-filter').value || 'all';
+
+      const filtered = appData.items.filter(it => {
+        if (catFilter !== 'all' && it.catId !== catFilter) return false;
+        if (q && !it.name.toLocaleLowerCase('tr-TR').includes(q) && !it.desc.toLocaleLowerCase('tr-TR').includes(q)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-sm font-bold text-slate-400 border border-slate-200">Ürün bulunamadı.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const cat = appData.categories.find(c => c.id === item.catId);
+        const priceInputs = Object.entries(item.prices).map(([k, val]) => `
+          <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
+            <span class="text-[10px] font-extrabold text-slate-500 uppercase">${k}:</span>
+            <input type="number" value="${val}" min="0" onchange="inlineUpdatePrice('${item.id}', '${k}', this.value)" class="w-16 bg-transparent text-sm font-extrabold text-deepNavy outline-none text-right" />
+            <span class="text-xs font-bold text-fieryOrange">₺</span>
+          </div>`).join('');
+
+        return `
+          <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-display font-bold text-xl uppercase text-deepNavy">${item.name}</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold uppercase">${cat ? cat.name : ''}</span>
+                ${!item.inStock ? `<span class="px-2 py-0.5 rounded-md bg-red-100 text-red-700 text-[10px] font-extrabold uppercase">Tükendi</span>` : ''}
+              </div>
+              <p class="text-xs text-slate-500 truncate mt-0.5">${item.desc || 'Açıklama yok'}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Instant Inline Price Inputs -->
+              <div class="flex flex-wrap items-center gap-1.5">${priceInputs}</div>
+
+              <!-- Quick Toggles -->
+              <button onclick="toggleItemStock('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border transition-colors ${item.inStock ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'}">
+                ${item.inStock ? 'Aktif' : 'Tükendi'}
+              </button>
+              <button onclick="toggleItemBestseller('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border transition-colors ${item.bestseller ? 'bg-fieryOrange text-white border-fieryOrange' : 'bg-slate-50 text-slate-500 border-slate-200'}" title="Çok Satan">
+                🔥
+              </button>
+              <button onclick="openProductModal('${item.id}')" class="p-2 rounded-lg bg-slate-100 hover:bg-deepNavy hover:text-white text-deepNavy transition-colors" title="Düzenle">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button onclick="confirmDeleteProduct('${item.id}')" class="p-2 rounded-lg bg-red-50 hover:bg-red-600 hover:text-white text-red-600 transition-colors" title="Sil">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function inlineUpdatePrice(itemId, key, newVal) {
+      const item = appData.items.find(i => i.id === itemId);
+      const num = parseInt(newVal, 10);
+      if (!item || isNaN(num) || num < 0) return;
+      item.prices[key] = num;
+      persistData(true);
+      updateAdminKpis();
+    }
+
+    function toggleItemStock(itemId) {
+      const item = appData.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.inStock = !item.inStock;
+      persistData(true);
+      updateAdminKpis();
+      renderAdminProducts();
+    }
+
+    function toggleItemBestseller(itemId) {
+      const item = appData.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.bestseller = !item.bestseller;
+      persistData(true);
+      renderAdminProducts();
+    }
+
+    function applyBulkPriceUpdate() {
+      const targetCat = document.getElementById('bulk-target-cat').value;
+      const percent = parseFloat(document.getElementById('bulk-percent').value);
+      const roundTo = parseInt(document.getElementById('bulk-rounding').value, 10) || 5;
+      if (isNaN(percent) || percent === 0) { showToast('Geçerli bir yüzde oranı girin.'); return; }
+
+      previousItemsSnapshot = JSON.parse(JSON.stringify(appData.items));
+      let count = 0;
+      appData.items.forEach(item => {
+        if (targetCat !== 'all' && item.catId !== targetCat) return;
+        Object.keys(item.prices).forEach(k => {
+          const updated = item.prices[k] * (1 + percent / 100);
+          item.prices[k] = Math.max(5, Math.round(updated / roundTo) * roundTo);
+        });
+        count++;
+      });
+
+      document.getElementById('bulk-undo-btn').classList.remove('hidden');
+      persistData(false);
+      renderAdminProducts();
+      showToast(`${count} ürüne %${percent > 0 ? '+' : ''}${percent} fiyat güncellemesi uygulandı!`);
+    }
+
+    function undoBulkPriceUpdate() {
+      if (!previousItemsSnapshot) return;
+      appData.items = previousItemsSnapshot;
+      previousItemsSnapshot = null;
+      document.getElementById('bulk-undo-btn').classList.add('hidden');
+      persistData(false);
+      renderAdminProducts();
+      showToast('Son toplu fiyat güncellemesi geri alındı.');
+    }
+
+    // Product Add / Edit Modal
+    function openProductModal(itemId = null) {
+      const catSel = document.getElementById('pm-category');
+      catSel.innerHTML = appData.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+      if (itemId) {
+        const item = appData.items.find(i => i.id === itemId);
+        if (!item) return;
+        document.getElementById('product-modal-title').textContent = 'Ürünü Düzenle';
+        document.getElementById('pm-id').value = item.id;
+        document.getElementById('pm-name').value = item.name;
+        catSel.value = item.catId;
+        document.getElementById('pm-pricing-type').value = item.pricingType;
+        document.getElementById('pm-desc').value = item.desc;
+        document.getElementById('pm-image').value = item.image || '';
+        document.getElementById('pm-bestseller').checked = !!item.bestseller;
+        document.getElementById('pm-spicy').checked = !!item.spicy;
+        document.getElementById('pm-new').checked = !!item.isNew;
+        document.getElementById('pm-instock').checked = !!item.inStock;
+        toggleProductModalPricing(item.prices);
+      } else {
+        document.getElementById('product-modal-title').textContent = 'Yeni Ürün Ekle';
+        document.getElementById('pm-id').value = '';
+        document.getElementById('pm-name').value = '';
+        document.getElementById('pm-pricing-type').value = 'single';
+        document.getElementById('pm-desc').value = '';
+        document.getElementById('pm-image').value = '';
+        document.getElementById('pm-bestseller').checked = false;
+        document.getElementById('pm-spicy').checked = false;
+        document.getElementById('pm-new').checked = true;
+        document.getElementById('pm-instock').checked = true;
+        toggleProductModalPricing({ Tek: 350 });
+      }
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+
+    function toggleProductModalPricing(existingPrices = {}) {
+      const type = document.getElementById('pm-pricing-type').value;
+      const box = document.getElementById('pm-price-inputs');
+      const keys = type === 'single' ? ['Tek'] : type === 'ml' ? ['M', 'L'] : type === 'ettavuk' ? ['Et', 'Tavuk'] : ['Tam', 'Yarım'];
+      box.innerHTML = keys.map(k => `
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">${k} Fiyatı (₺)</label>
+          <input data-pm-price-key="${k}" type="number" min="0" value="${existingPrices[k] || 350}" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-sm font-extrabold outline-none focus:border-fieryOrange" />
+        </div>`).join('');
+    }
+
+    function saveProductFromModal() {
+      const id = document.getElementById('pm-id').value;
+      const name = document.getElementById('pm-name').value.trim();
+      if (!name) { showToast('Lütfen ürün adını girin.'); return; }
+
+      const prices = {};
+      document.querySelectorAll('[data-pm-price-key]').forEach(inp => {
+        prices[inp.dataset.pmPriceKey] = Math.max(0, parseInt(inp.value, 10) || 0);
+      });
+
+      const payload = {
+        id: id || `item-${Date.now()}`,
+        catId: document.getElementById('pm-category').value,
+        name,
+        desc: document.getElementById('pm-desc').value.trim(),
+        pricingType: document.getElementById('pm-pricing-type').value,
+        prices,
+        image: document.getElementById('pm-image').value.trim(),
+        bestseller: document.getElementById('pm-bestseller').checked,
+        spicy: document.getElementById('pm-spicy').checked,
+        isNew: document.getElementById('pm-new').checked,
+        inStock: document.getElementById('pm-instock').checked
+      };
+
+      if (id) {
+        const idx = appData.items.findIndex(i => i.id === id);
+        if (idx !== -1) appData.items[idx] = payload;
+      } else {
+        appData.items.unshift(payload);
+      }
+
+      closeProductModal();
+      persistData(true);
+      updateAdminKpis();
+      renderAdminProducts();
+    }
+
+    function confirmDeleteProduct(itemId) {
+      const item = appData.items.find(i => i.id === itemId);
+      if (!item) return;
+      openConfirmModal('Ürünü Sil', `"${item.name}" ürününü menüden kalıcı olarak silmek istiyor musunuz?`, () => {
+        appData.items = appData.items.filter(i => i.id !== itemId);
+        persistData(true);
+        updateAdminKpis();
+        renderAdminProducts();
+      });
+    }
+
+    // Category Management
+    function renderAdminCategories() {
+      const list = document.getElementById('admin-categories-list');
+      list.innerHTML = appData.categories.map((cat, idx) => {
+        const count = appData.items.filter(i => i.catId === cat.id).length;
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+              <span class="w-8 h-8 rounded-lg bg-slate-100 text-deepNavy font-extrabold text-xs flex items-center justify-center">${idx + 1}</span>
+              <input type="text" value="${cat.name}" onchange="renameCategory('${cat.id}', this.value)" class="flex-1 font-display font-bold text-xl uppercase text-deepNavy bg-transparent border-b border-transparent focus:border-fieryOrange outline-none" />
+              <span class="text-xs font-bold text-slate-400 shrink-0">${count} Ürün</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="moveCategory(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-2 rounded-lg bg-slate-100 hover:bg-deepNavy hover:text-white disabled:opacity-30 transition-colors"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+              <button onclick="moveCategory(${idx}, 1)" ${idx === appData.categories.length - 1 ? 'disabled' : ''} class="p-2 rounded-lg bg-slate-100 hover:bg-deepNavy hover:text-white disabled:opacity-30 transition-colors"><i data-lucide="arrow-down" class="w-4 h-4"></i></button>
+              <button onclick="toggleCategoryActive('${cat.id}')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border ${cat.active ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-500 border-slate-200'}">${cat.active ? 'Görünür' : 'Gizli'}</button>
+              <button onclick="deleteCategory('${cat.id}')" class="p-2 rounded-lg bg-red-50 hover:bg-red-600 hover:text-white text-red-600 transition-colors" title="Kategoriyi Sil"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          </div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function addNewCategory() {
+      const inp = document.getElementById('new-cat-name');
+      const name = inp.value.trim();
+      if (!name) { showToast('Kategori adı girin.'); return; }
+      appData.categories.push({ id: `cat-${Date.now()}`, name, active: true });
+      inp.value = '';
+      persistData(true);
+      updateAdminKpis();
+      populateAdminCategoryDropdowns();
+      renderAdminCategories();
+    }
+
+    function renameCategory(catId, newName) {
+      const cat = appData.categories.find(c => c.id === catId);
+      if (!cat || !newName.trim()) return;
+      cat.name = newName.trim();
+      persistData(true);
+      populateAdminCategoryDropdowns();
+    }
+
+    function moveCategory(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= appData.categories.length) return;
+      [appData.categories[idx], appData.categories[target]] = [appData.categories[target], appData.categories[idx]];
+      persistData(true);
+      renderAdminCategories();
+    }
+
+    function toggleCategoryActive(catId) {
+      const cat = appData.categories.find(c => c.id === catId);
+      if (!cat) return;
+      cat.active = !cat.active;
+      persistData(true);
+      renderAdminCategories();
+    }
+
+    function deleteCategory(catId) {
+      const count = appData.items.filter(i => i.catId === catId).length;
+      if (count > 0) { showToast(`Bu kategoride ${count} ürün var. Önce ürünleri taşıyın veya silin.`); return; }
+      appData.categories = appData.categories.filter(c => c.id !== catId);
+      persistData(true);
+      updateAdminKpis();
+      populateAdminCategoryDropdowns();
+      renderAdminCategories();
+    }
+
+    // QR Table Card Studio
+    function useLiveStudioUrl() {
+      document.getElementById('studio-base-url').value = window.location.href.split('?')[0];
+      updateStudioQr();
+      showToast('Canlı URL eklendi.');
+    }
+
+    function setStudioTable(val) {
+      document.getElementById('studio-table-no').value = val;
+      updateStudioQr();
+    }
+
+    function updateStudioQr() {
+      const base = (document.getElementById('studio-base-url').value || 'https://sobigburger.com/ceyhan').trim().split('?')[0];
+      const table = (document.getElementById('studio-table-no').value || '').trim().toUpperCase();
+      const params = new URLSearchParams();
+      params.set('mode', 'qr');
+      if (table) params.set('masa', table);
+      const finalUrl = `${base}?${params.toString()}`;
+
+      document.getElementById('studio-final-url').textContent = finalUrl;
+      document.getElementById('studio-tent-footer').textContent = `${appData.settings.instagram} • ${appData.settings.phone}`;
+
+      const badgeWrap = document.getElementById('studio-tent-table-wrap');
+      if (table) {
+        badgeWrap.classList.remove('hidden');
+        document.getElementById('studio-tent-table-text').textContent = table.startsWith('MASA') ? table : `MASA ${table}`;
+      } else {
+        badgeWrap.classList.add('hidden');
+      }
+
+      const box = document.getElementById('studio-qrcode-box');
+      box.innerHTML = '';
+      new QRCode(box, { text: finalUrl, width: 175, height: 175, colorDark: '#122347', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.H });
+    }
+
+    function downloadStudioQrPng() {
+      const qrCanvas = document.querySelector('#studio-qrcode-box canvas');
+      if (!qrCanvas) { showToast('QR kod hazır değil.'); return; }
+      const table = (document.getElementById('studio-table-no').value || '').trim().toUpperCase();
+      const canvas = document.createElement('canvas');
+      const W = 720, H = 980;
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#FAF7F2';
+      ctx.fillRect(0, 0, W, H);
+
+      const drawChecker = (yPos) => {
+        const s = 36;
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < Math.ceil(W / s); c++) {
+            ctx.fillStyle = (r + c) % 2 === 0 ? '#122347' : '#FAF7F2';
+            ctx.fillRect(c * s, yPos + r * s, s, s);
+          }
+        }
+      };
+      drawChecker(0);
+      drawChecker(H - 72);
+
+      ctx.fillStyle = '#122347';
+      ctx.beginPath(); ctx.roundRect(W / 2 - 210, 105, 420, 82, 41); ctx.fill();
+      ctx.font = '700 50px "Oswald", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFFFFF'; ctx.fillText('SO BIG', W / 2 - 82, 163);
+      ctx.fillStyle = '#E04318'; ctx.fillText('BURGER', W / 2 + 78, 163);
+
+      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = '#E04318';
+      ctx.fillText('ADANA CEYHAN ŞUBESİ', W / 2, 224);
+
+      let nextY = 290;
+      if (table) {
+        const lbl = table.startsWith('MASA') ? table : `MASA ${table}`;
+        ctx.fillStyle = '#E04318';
+        ctx.beginPath(); ctx.roundRect(W / 2 - 125, 245, 250, 48, 24); ctx.fill();
+        ctx.font = '700 30px "Oswald", sans-serif';
+        ctx.fillStyle = '#FFFFFF'; ctx.fillText(lbl, W / 2, 280);
+        nextY = 342;
+      }
+
+      ctx.font = '700 40px "Oswald", sans-serif';
+      ctx.fillStyle = '#122347';
+      ctx.fillText('DİJİTAL MENÜ İÇİN OKUTUN', W / 2, nextY);
+
+      const qrSize = 350, qrX = (W - qrSize) / 2, qrY = nextY + 26;
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#122347'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.roundRect(qrX - 24, qrY - 24, qrSize + 48, qrSize + 48, 28); ctx.fill(); ctx.stroke();
+      ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+
+      ctx.font = '700 38px "Oswald", sans-serif';
+      ctx.fillStyle = '#E04318';
+      ctx.fillText('BÜYÜK DÜŞÜN. BÜYÜK YE.', W / 2, qrY + qrSize + 76);
+
+      ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = '#122347';
+      ctx.fillText(`${appData.settings.instagram}  •  ${appData.settings.phone}`, W / 2, qrY + qrSize + 116);
+
+      const link = document.createElement('a');
+      link.download = table ? `sobig-ceyhan-qr-${table.toLowerCase().replace(/\s+/g, '-')}.png` : 'sobig-ceyhan-qr-menu.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('QR Masa Kartı (PNG) indirildi!');
+    }
+
+    // Settings, Backup & Reset
+    function populateSettingsForm() {
+      const s = appData.settings;
+      document.getElementById('set-phone').value = s.phone;
+      document.getElementById('set-whatsapp').value = s.whatsapp;
+      document.getElementById('set-instagram').value = s.instagram;
+      document.getElementById('set-hours').value = s.hoursWeekday;
+      document.getElementById('set-address').value = s.address;
+      document.getElementById('set-announcement').value = s.announcement;
+      document.getElementById('set-announcement-active').checked = !!s.announcementActive;
+      document.getElementById('set-hero-title').value = s.heroTitle;
+      document.getElementById('set-pin').value = s.adminPin;
+    }
+
+    function saveBranchSettings() {
+      appData.settings.phone = document.getElementById('set-phone').value.trim();
+      appData.settings.whatsapp = document.getElementById('set-whatsapp').value.trim();
+      appData.settings.instagram = document.getElementById('set-instagram').value.trim();
+      appData.settings.hoursWeekday = document.getElementById('set-hours').value.trim();
+      appData.settings.address = document.getElementById('set-address').value.trim();
+      appData.settings.announcement = document.getElementById('set-announcement').value.trim();
+      appData.settings.announcementActive = document.getElementById('set-announcement-active').checked;
+      appData.settings.heroTitle = document.getElementById('set-hero-title').value.trim() || 'BÜYÜK DÜŞÜN. BÜYÜK YE.';
+      const newPin = document.getElementById('set-pin').value.trim();
+      if (newPin.length >= 4) appData.settings.adminPin = newPin;
+
+      persistData(true);
+      applySiteSettings();
+    }
+
+    function exportMenuJson() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sobigburger-ceyhan-menu-yedek.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Menü yedeği (JSON) indirildi!');
+    }
+
+    function importMenuJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.categories && parsed.items && parsed.settings) {
+            appData = parsed;
+            persistData(false);
+            renderAllViews();
+            showToast('JSON menü yedeği başarıyla yüklendi!');
+          } else { showToast('Geçersiz JSON formatı.'); }
+        } catch (err) { showToast('Dosya okunamadı.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefaultMenu() {
+      appData = getDefaultData();
+      persistData(false);
+      renderAllViews();
+      showToast('Orijinal SO BIG BURGER menü fiyatlarına sıfırlandı!');
+    }
+
+    /* =========================================================================
+       9. HELPERS, MODALS & INITIALIZATION
+       ========================================================================= */
+    function renderAllViews() {
+      renderSiteMode();
+      renderQrMode();
+      if (currentMode === 'admin') renderAdminAll();
+      updateTrayUI();
+    }
+
+    function openReservationModal() { document.getElementById('reservation-modal').classList.remove('hidden'); }
+    function closeReservationModal() { document.getElementById('reservation-modal').classList.add('hidden'); }
+    function submitReservation() {
+      const name = document.getElementById('res-name').value.trim() || 'Misafir';
+      const guests = document.getElementById('res-guests').value;
+      const time = document.getElementById('res-time').value;
+      const note = document.getElementById('res-note').value.trim();
+      const msg = `🍔 *SO BIG BURGER — ADANA CEYHAN REZERVASYON*\n👤 Ad Soyad: ${name}\n👥 Kişi: ${guests}\n⏰ Saat: ${time}${note ? `\n📝 Not: ${note}` : ''}`;
+      const wa = (appData.settings.whatsapp || '').replace(/\D/g, '');
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
+      closeReservationModal();
+      showToast('Rezervasyon WhatsApp ekranına yönlendirildi!');
+    }
+
+    function openTablePickerModal() { document.getElementById('table-picker-modal').classList.remove('hidden'); }
+    function closeTablePickerModal() { document.getElementById('table-picker-modal').classList.add('hidden'); }
+    function selectActiveTable(tbl) {
+      activeTable = tbl.trim().toUpperCase() || 'S2';
+      closeTablePickerModal();
+      renderQrMode();
+      showToast(`Masa ${activeTable} seçildi.`);
+    }
+
+    let confirmCallback = null;
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onOk;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (confirmCallback) confirmCallback();
+      closeConfirmModal();
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2400);
+    }
+
+    // Expose functions to global window for inline HTML onclick handlers
+    Object.assign(window, {
+      switchMode, requestAdminMode, closePinModal, verifyPin, quickDemoAdminLogin, lockAdmin,
+      toggleQrMobileFrame, toggleSimulatedReel, handleLocalVideoUpload,
+      setSiteCategory: (id) => { siteCategory = id; renderSiteCategories(); renderSiteMenu(); },
+      handleSiteSearch: (val) => { siteSearch = val; renderSiteMenu(); },
+      selectBranch: (id) => { activeBranchId = id; renderBranchesGrid(); renderBranchDetail(); },
+      setQrCategory: (id) => { qrCategory = id; renderQrMode(); },
+      setQrQuickFilter: (f) => {
+        qrQuickFilter = f;
+        document.querySelectorAll('.qr-qf-btn').forEach(b => {
+          const active = b.dataset.qrQf === f;
+          b.className = active
+            ? 'qr-qf-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold bg-deepNavy text-white'
+            : 'qr-qf-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold bg-warmCream text-deepNavy border border-softBorder';
+        });
+        renderQrMode();
+      },
+      handleQrSearch: (val) => { qrSearch = val; renderQrMode(); },
+      selectVariant: (itemId, key) => {
+        selectedVariants[itemId] = key;
+        if (currentMode === 'qr') renderQrMode();
+        else renderSiteMenu();
+      },
+      addToCart, updateCartQty, openTray, closeTray, openWaiterView, closeWaiterView, copyOrderText, sendWhatsAppOrder,
+      setAdminTab, renderAdminProducts, inlineUpdatePrice, toggleItemStock, toggleItemBestseller,
+      applyBulkPriceUpdate, undoBulkPriceUpdate, openProductModal, closeProductModal, toggleProductModalPricing,
+      saveProductFromModal, confirmDeleteProduct, addNewCategory, renameCategory, moveCategory, toggleCategoryActive,
+      deleteCategory, useLiveStudioUrl, setStudioTable, updateStudioQr, downloadStudioQrPng,
+      saveBranchSettings, exportMenuJson, importMenuJson, resetToDefaultMenu,
+      openReservationModal, closeReservationModal, submitReservation,
+      openTablePickerModal, closeTablePickerModal, selectActiveTable,
+      openConfirmModal, closeConfirmModal
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const modeParam = params.get('mode');
+      const masaParam = params.get('masa');
+      if (masaParam) activeTable = masaParam.toUpperCase();
+
+      renderAllViews();
+      initFirebase();
+
+      if (modeParam === 'qr') switchMode('qr');
+      else if (modeParam === 'admin') requestAdminMode();
+      else switchMode('site');
+    });
+  </script>
+</body>
+</html>
